@@ -70,3 +70,30 @@ end
     @test !occursin(r"<script[^>]+src"i, html) && !occursin(r"<link"i, html) && !occursin("@import", html) # self-contained
     @test findfirst("data-id=\"cal\"", html).start < findfirst("data-id=\"S/opt\"", html).start
 end
+
+@testset "no local path in a committed Manifest or log" begin
+    env = mktempdir()
+    dev = mktempdir()
+    text = """
+        repo-url = "$dev/NLLSModel.jl"
+          [b7e28c5a] + NLLSModel v0.2.0 `$(realpath(dev))/NLLSModel.jl#9221fac`
+            Updating `$(realpath(env))/Manifest.toml`
+            Updating `$env/Project.toml`
+        depot $(homedir())/.julia/compiled
+        other /private/var/folders/ab/cd/T/jl_x1Y2z3/file and /tmp/jl_abc/file
+        """
+    s = S.scrubpaths(text; devdir=dev, tmpnames=("<environment>" => env,))
+    @test occursin("repo-url = \"<devdir>/NLLSModel.jl\"", s)
+    @test occursin("`<devdir>/NLLSModel.jl#9221fac`", s)
+    @test occursin("`<environment>/Manifest.toml`", s) && occursin("`<environment>/Project.toml`", s)
+    @test occursin("depot ~/.julia/compiled", s)
+    @test occursin("other <tmp>/file and <tmp>/file", s)
+    @test !occursin(homedir(), s) && !occursin("/var/folders", s) && !occursin("/tmp/", s)
+    # the committed columns hold none either
+    root = dirname(dirname(pathof(SOO_Regression)))
+    for d in readdir(joinpath(root, "results", "columns"); join=true), f in ("Manifest.toml", "log.txt")
+        isfile(joinpath(d, f)) || continue
+        t = read(joinpath(d, f), String)
+        @test !occursin(homedir(), t) && !occursin("/var/folders", t)
+    end
+end

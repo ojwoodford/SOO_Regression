@@ -96,6 +96,28 @@ end
 
 gitrepo(root, args...) = readchomp(`git -C $root $args`)
 
+# The repository is public: the committed Manifest and log name no local path. `tmpnames` maps a placeholder to a
+# temporary directory (both its given and its resolved form are replaced); the dev directory becomes `<devdir>`, the
+# home directory `~`, and any other system temporary path `<tmp>`.
+function scrubpaths(text::AbstractString; devdir::AbstractString=joinpath(homedir(), ".julia", "dev"), tmpnames=())
+    pairs = Pair{String, String}[]
+    for (name, path) in tmpnames, p in unique((path, realpath(path)))
+        push!(pairs, rstrip(p, '/') => name)
+    end
+    for p in unique((devdir, ispath(devdir) ? realpath(devdir) : devdir))
+        push!(pairs, rstrip(p, '/') => "<devdir>")
+    end
+    for p in unique((homedir(), realpath(homedir())))
+        push!(pairs, rstrip(p, '/') => "~")
+    end
+    sort!(pairs; by=p -> -length(first(p))) # the longest first, so a directory inside another is named for itself
+    for p in pairs
+        text = replace(text, p)
+    end
+    return replace(text, r"(/private)?/var/folders/[^\s`\"']*?/T/[^\s/`\"']+" => "<tmp>", r"/tmp/[^\s/`\"']+" => "<tmp>")
+end
+scrubcopy(from, to; kw...) = write(to, scrubpaths(read(from, String); kw...))
+
 # Regenerates results/timings.csv and docs/index.html from the stored columns
 function regenerate(root::AbstractString)
     rl = loadrows()
@@ -164,9 +186,10 @@ function addcolumn(label::AbstractString; packages=(), highver::Bool=true,
     n = isempty(columns) ? 1 : parse(Int, first(basename(columns[end].dir), 3)) + 1
     dir = joinpath(root, "results", "columns", columnfolder(n, label))
     mkpath(dir)
-    cp(joinpath(env, "Manifest.toml"), joinpath(dir, "Manifest.toml"))
+    tmpnames = ("<environment>" => env, "<staging>" => stage)
+    scrubcopy(joinpath(env, "Manifest.toml"), joinpath(dir, "Manifest.toml"); devdir, tmpnames)
     cp(out, joinpath(dir, "results.csv"))
-    cp(joinpath(stage, "log.txt"), joinpath(dir, "log.txt"))
+    scrubcopy(joinpath(stage, "log.txt"), joinpath(dir, "log.txt"); devdir, tmpnames)
     suitecommit = gitrepo(root, "rev-parse", "HEAD")
     suitedirty = !isempty(gitrepo(root, "status", "--porcelain", "--", "suite"))
     meta = Dict{String, Any}(

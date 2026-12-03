@@ -145,7 +145,7 @@ version = "0.3.3"
 deps = ["LDLFactorizations", "LinearAlgebra", "SparseArrays", "Static", "StaticArrays"]
 git-tree-sha1 = "4c4a00b383a3197888e7e5d2274374a70087f0bc"
 repo-rev = "7c443d89016f4b59010882dc80e8b9a0beaac686"
-repo-url = "/Users/olly/.julia/dev/DampedLinearSolve.jl"
+repo-url = "<devdir>/DampedLinearSolve.jl"
 uuid = "d0bc3897-303a-4c2a-8def-9d5e444f89b8"
 version = "0.2.0"
 
@@ -337,7 +337,7 @@ version = "1.11.0"
 deps = ["BlockLinearSystems", "DampedLinearSolve", "DiffResults", "FastNorm", "ForwardDiff", "LinearAlgebra", "LoopVectorization", "OptimizationVariableInterface", "Polyester", "PrecompileTools", "SIRBSDispatch", "SparseArrays", "Static", "StaticArrays"]
 git-tree-sha1 = "383cfcfa1335213b1c03cd71708abd51365027dc"
 repo-rev = "3ac755c34b2c578d8405f20232eade81e92bbb0b"
-repo-url = "/Users/olly/.julia/dev/NLLSModel.jl"
+repo-url = "<devdir>/NLLSModel.jl"
 uuid = "b7e28c5a-4e6f-4d8b-9a1c-5d3e2f1a0b9c"
 version = "0.2.0"
 
@@ -478,7 +478,7 @@ version = "1.3.0"
 deps = ["DampedLinearSolve", "FastNorm", "LinearAlgebra", "OptimizationVariableInterface", "Printf", "SparseArrays", "Static", "StaticArrays"]
 git-tree-sha1 = "e0adf6e337adc8bd450c15b51b221e37947d2d8f"
 repo-rev = "b7837cc434fe3fbd796c8b7bdbe8fc922a1797e9"
-repo-url = "/Users/olly/.julia/dev/SecondOrderOptimization.jl"
+repo-url = "<devdir>/SecondOrderOptimization.jl"
 uuid = "a3f5c71e-3b2d-4d9a-9e20-7f8e3c4b1a50"
 version = "0.3.0"
 

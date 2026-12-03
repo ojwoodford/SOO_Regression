@@ -1,16 +1,16 @@
    Resolving package versions...
-    Updating `/private/var/folders/pn/fskbnk8s5v5d94zjpcyp19340000gn/T/jl_N3ATMR/Project.toml`
-  [d0bc3897] + DampedLinearSolve v0.2.0 `/Users/olly/.julia/dev/DampedLinearSolve.jl#7c443d8`
+    Updating `<tmp>/Project.toml`
+  [d0bc3897] + DampedLinearSolve v0.2.0 `<devdir>/DampedLinearSolve.jl#7c443d8`
   [ba0b0d4f] + Krylov v0.10.12
-  [b7e28c5a] + NLLSModel v0.2.0 `/Users/olly/.julia/dev/NLLSModel.jl#3ac755c`
+  [b7e28c5a] + NLLSModel v0.2.0 `<devdir>/NLLSModel.jl#3ac755c`
   [f1c3d78e] + OptimizationVariableInterface v0.3.0
-  [a3f5c71e] + SecondOrderOptimization v0.3.0 `/Users/olly/.julia/dev/SecondOrderOptimization.jl#b7837cc`
+  [a3f5c71e] + SecondOrderOptimization v0.3.0 `<devdir>/SecondOrderOptimization.jl#b7837cc`
   [aedffcd0] + Static v1.4.6
   [90137ffa] + StaticArrays v1.9.25
   [37e2e46d] + LinearAlgebra v1.13.0
   [9a3f8284] + Random v1.11.0
   [2f01184e] + SparseArrays v1.13.0
-    Updating `/private/var/folders/pn/fskbnk8s5v5d94zjpcyp19340000gn/T/jl_N3ATMR/Manifest.toml`
+    Updating `<tmp>/Manifest.toml`
   [14f7f29c] + AMD v0.5.4
   [79e6a3ab] + Adapt v4.8.1
   [4fba245c] + ArrayInterface v7.30.2
@@ -22,7 +22,7 @@
   [f70d9fcc] + CommonWorldInvalidations v1.2.2
   [34da2185] + Compat v4.18.1
   [adafc99b] + CpuId v0.3.3
-  [d0bc3897] + DampedLinearSolve v0.2.0 `/Users/olly/.julia/dev/DampedLinearSolve.jl#7c443d8`
+  [d0bc3897] + DampedLinearSolve v0.2.0 `<devdir>/DampedLinearSolve.jl#7c443d8`
   [163ba53b] + DiffResults v1.1.0
   [b552c78f] + DiffRules v1.18.0
   [ffbed154] + DocStringExtensions v0.10.2
@@ -40,7 +40,7 @@
   [bdcacae8] + LoopVectorization v0.12.176
   [1914dd2f] + MacroTools v0.5.17
   [d125e4d3] + ManualMemory v0.1.8
-  [b7e28c5a] + NLLSModel v0.2.0 `/Users/olly/.julia/dev/NLLSModel.jl#3ac755c`
+  [b7e28c5a] + NLLSModel v0.2.0 `<devdir>/NLLSModel.jl#3ac755c`
   [77ba4419] + NaNMath v1.1.5
   [6fe1bfb0] + OffsetArrays v1.18.0
   [f1c3d78e] + OptimizationVariableInterface v0.3.0
@@ -53,7 +53,7 @@
   [c8e4d12a] + SIRBSDispatch v0.1.2
   [476501e8] + SLEEFPirates v0.6.46
   [431bcebd] + SciMLPublic v1.3.0
-  [a3f5c71e] + SecondOrderOptimization v0.3.0 `/Users/olly/.julia/dev/SecondOrderOptimization.jl#b7837cc`
+  [a3f5c71e] + SecondOrderOptimization v0.3.0 `<devdir>/SecondOrderOptimization.jl#b7837cc`
   [276daf66] + SpecialFunctions v2.9.2
   [aedffcd0] + Static v1.4.6
   [0d7ed370] + StaticArrayInterface v1.10.0
