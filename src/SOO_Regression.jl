@@ -12,6 +12,10 @@ using Pkg: Pkg
 using Printf: @sprintf
 using TOML: TOML
 
+export addcolumn
+
 include("checkout.jl")
+include("table.jl")
+include("run.jl")
 
 end
