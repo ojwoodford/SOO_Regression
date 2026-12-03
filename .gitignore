@@ -1,0 +1,9 @@
+# The harness's own environment (results/columns/*/Manifest.toml are committed: they record each column)
+/Manifest.toml
+/test/Manifest.toml
+
+# Working scripts and their output (not committed, rules.md 43)
+/scripts/
+
+.DS_Store
+.vscode

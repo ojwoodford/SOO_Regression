@@ -1,0 +1,23 @@
+name = "SOO_Regression"
+uuid = "f37f01e1-70ae-481a-88b0-0494386a0570"
+authors = ["Oliver Woodford"]
+version = "0.1.0"
+
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[compat]
+Dates = "1"
+Pkg = "1"
+Printf = "1"
+TOML = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfa2d0b-c8c8-4a76-9d64-4ff2d0d8f3e2"
+
+[targets]
+test = ["Test"]
