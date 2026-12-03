@@ -17,7 +17,7 @@ TOML = "1"
 julia = "1.10"
 
 [extras]
-Test = "8dfa2d0b-c8c8-4a76-9d64-4ff2d0d8f3e2"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
 test = ["Test"]

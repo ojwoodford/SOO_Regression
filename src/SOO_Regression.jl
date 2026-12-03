@@ -12,4 +12,6 @@ using Pkg: Pkg
 using Printf: @sprintf
 using TOML: TOML
 
+include("checkout.jl")
+
 end
