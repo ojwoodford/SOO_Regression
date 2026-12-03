@@ -1,0 +1,79 @@
+date = "2026-12-03 10:07"
+highver = true
+highver_false_method = ""
+julia = "1.13.4"
+label = "value-passing, 2026-12-03"
+other_processes = "none"
+suite_commit = "70d5437fa6f856703e7e4d56d8eb91512e24eab8"
+
+[machine]
+arch = "aarch64"
+cpu = "Apple M1 Pro"
+logical_cores = 10
+memory_gib = 32.0
+os = "macOS 27.2.1"
+physical_cores = 10
+
+[packages.BlockLinearSystems]
+source = "registry"
+tree_hash = "ff52bafea7f6f683d2446449a66d720e6d6fa71a"
+version = "0.3.2"
+
+[packages.DampedLinearSolve]
+given = "value-passing"
+on_origin = false
+sha = "7c443d89016f4b59010882dc80e8b9a0beaac686"
+source = "local revision"
+version = "0.2.0"
+
+[packages.FastNorm]
+source = "registry"
+tree_hash = "9529c0eff7d5e2297a6990b1b0c63485605eaa13"
+version = "0.3.2"
+
+[packages.NLLSModel]
+given = "value-passing"
+on_origin = false
+sha = "3ac755c34b2c578d8405f20232eade81e92bbb0b"
+source = "local revision"
+version = "0.2.0"
+
+[packages.OptimizationVariableInterface]
+source = "registry"
+tree_hash = "597454649ded2d9046f69344f9bc2604e93ccbd6"
+version = "0.3.0"
+
+[packages.SIRBSDispatch]
+source = "registry"
+tree_hash = "b0025054663398ce0f5c44c49d2d178c3c668006"
+version = "0.1.2"
+
+[packages.SecondOrderOptimization]
+given = "value-passing"
+on_origin = false
+sha = "b7837cc434fe3fbd796c8b7bdbe8fc922a1797e9"
+source = "local revision"
+version = "0.3.0"
+
+[[specifications]]
+kind = "revision"
+name = "DampedLinearSolve"
+value = "value-passing"
+[[specifications]]
+kind = "revision"
+name = "NLLSModel"
+value = "value-passing"
+[[specifications]]
+kind = "revision"
+name = "SecondOrderOptimization"
+value = "value-passing"
+
+[threads]
+blas = [1, 8]
+processes = [1, 8]
+
+[wall_seconds]
+precompile_seconds = 0.8
+process1_seconds = 264.0
+process8_seconds = 64.6
+resolve_seconds = 2.7
