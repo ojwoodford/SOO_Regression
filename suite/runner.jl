@@ -1,0 +1,151 @@
+# Entry point of a measurement process, run in a column's environment:
+#
+#     julia --startup-file=no --project=<env> -t <n> suite/runner.jl <results.csv> <n> [<row id> ...]
+#
+# Runs, in the order of rows.jl, every row whose process is the n-thread one (or only the rows named), appending one
+# line per row to <results.csv> as soon as it is done. Uses only the user-level API that all three first checkouts
+# share; no recommender, no iterator interface, no ValueLinearization.
+using NLLSModel, SecondOrderOptimization, OptimizationVariableInterface
+using StaticArrays, Static, LinearAlgebra, Random, SparseArrays
+using Krylov # loads DampedLinearSolve's Krylov extension (:cg, :minres, :lsmr)
+
+include("timing.jl")
+include("rows.jl")
+include("fill.jl")
+for f in ("rosenbrock2", "multilateration", "rosenbrock_dense", "pose_chain", "bundle_adjustment", "landmarks",
+          "curve_fitting", "curve_fitting_robust", "ode_bvp", "nonsquared", "runtimeblocks")
+    include(joinpath("problems", f * ".jl"))
+end
+
+const BUDGET_SECONDS = 8.0
+const MAX_SAMPLES = 200
+const MIN_SAMPLES = 3
+
+# The problem of each id, at its fixed size
+function buildproblem(id::Symbol)
+    z = PROBLEM_SIZES
+    id === :S && return build_rosenbrock2()
+    id === :M3 && return build_multilateration(Val(z.M3))
+    id === :M16 && return build_multilateration(Val(z.M16))
+    id === :D && return build_rosenbrock_dense(z.D)
+    id === :P && return build_pose_chain(z.P)
+    id === :B && return build_bundle_adjustment(z.B...)
+    id === :C && return build_curve_fitting(z.C, ExpFitAnalytic)
+    id === :C_autodiff && return build_curve_fitting(z.C, ExpFitResidual)
+    id === :C_huber && return build_curve_fitting_huber(z.C)
+    id === :C_adaptive && return build_curve_fitting_adaptive(z.C)
+    id === :L && return build_landmarks(z.L)
+    id === :O && return build_ode_bvp(z.O)
+    id === :R && return build_nonsquared()
+    id === :RT && return build_runtimeblocks(z.RT)
+    throw(ArgumentError("unknown problem $id"))
+end
+
+unfixedarg(s) = s.unfixed === :all ? nothing : s.unfixed === :points ? BALPoint{Float64} : throw(ArgumentError("unknown unfixed $(s.unfixed)"))
+modelkeywords(s) = (; formulation=s.formulation, storage=s.storage, reduction=s.reduction, precision=s.precision,
+                    numthreads=static(s.numthreads), unfixed=unfixedarg(s))
+
+# A fresh start for a sample: the model's variables set back to the start, outside the timed region
+function restart!(p)
+    copyto!(p.model.variables, deepcopy(p.start))
+    return p.model
+end
+
+# What a row runs: (run, prepare), `run(prepare())` being one timed run
+function setuprow(r)
+    s = r.settings
+    if r.kind === :cal
+        A0 = calibration_matrix()
+        A = similar(A0)
+        return (A -> loop_cholesky!(A)), (() -> copyto!(A, A0))
+    end
+    p = buildproblem(s.problem)
+    if r.kind === :fill
+        lin = makefill(p.model, s)
+        return (_ -> lin()), (() -> nothing)
+    end
+    options = OptimizationOptions(; iterator=s.iterator, linsolver=s.linsolver)
+    if s.problem === :S
+        return (_ -> last(optimize(p.x0, p.obj, options))), (() -> nothing)
+    elseif r.kind === :singles
+        return (m -> optimizesingles!(m, options, BALPoint{Float64})), (() -> restart!(p))
+    end
+    kw = modelkeywords(s)
+    if s.workspace
+        restart!(p)
+        ws = ModelWorkspace(p.model, options; kw...)
+        return (m -> optimize!(m, options; workspace=ws, kw...)), (() -> restart!(p))
+    end
+    return (m -> optimize!(m, options; kw...)), (() -> restart!(p))
+end
+
+# n/a: the checkout does not have what the row needs (an error of these types while the row is set up or warmed up)
+isnotavailable(e) = e isa ArgumentError || e isa MethodError || e isa UndefVarError
+
+errormessage(e) = replace(first(sprint(showerror, e), 600), r"\s+" => " ")
+
+# One row: build, warm up, sample. Returns the fields of its line in results.csv.
+function measure(r)
+    line = Dict{Symbol, Any}(:id => r.id, :status => "ok", :message => "")
+    local run, prepare
+    try
+        run, prepare = setuprow(r)
+        run(prepare()) # the untimed warm-up
+    catch e
+        line[:status] = isnotavailable(e) ? "n/a" : "failed"
+        line[:message] = errormessage(e)
+        @info "$(r.id): $(line[:status]) while setting up" exception = (e, catch_backtrace())
+        return line
+    end
+    try
+        GC.gc()
+        times, result = sampletimes(run, prepare; budget=BUDGET_SECONDS, maxsamples=MAX_SAMPLES, minsamples=MIN_SAMPLES)
+        line[:min_ns] = minimum(times)
+        line[:median_ns] = median_of(times)
+        line[:nsamples] = length(times)
+        line[:allocated_bytes] = allocatedby(run, prepare())
+        if result isa OptimizationResult
+            line[:iterations] = result.niterations
+            line[:final_cost] = result.bestcost
+            line[:converged] = isconverged(result)
+            if !isconverged(result)
+                line[:status] = "failed"
+                line[:message] = "did not converge: termination $(result.termination) after $(result.niterations) iterations"
+            end
+        end
+    catch e
+        line[:status] = "failed"
+        line[:message] = errormessage(e)
+        @info "$(r.id): failed while sampling" exception = (e, catch_backtrace())
+    end
+    return line
+end
+allocatedby(run::R, state) where {R} = @allocated run(state)
+
+const CSV_FIELDS = (:id, :status, :min_ns, :median_ns, :nsamples, :allocated_bytes, :iterations, :final_cost, :converged, :message)
+csvfield(x) = x === nothing ? "" : x isa AbstractString ? "\"" * replace(x, "\"" => "\"\"") * "\"" : string(x)
+csvline(line) = join((csvfield(get(line, k, nothing)) for k in CSV_FIELDS), ",")
+
+function main(args)
+    out = args[1]
+    nthreads = parse(Int, args[2])
+    only_ids = args[3:end]
+    Threads.nthreads() == nthreads || error("runner: started with $(Threads.nthreads()) threads, asked to run the $nthreads-thread rows")
+    BLAS.set_num_threads(nthreads) # decision 7
+    println("julia ", VERSION, ", ", Threads.nthreads(), " threads, BLAS ", BLAS.get_num_threads(), " threads, ", BLAS.get_config())
+    isfile(out) || write(out, join(CSV_FIELDS, ",") * "\n")
+    for r in ROWS
+        r.threads == nthreads || continue
+        isempty(only_ids) || r.id in only_ids || continue
+        t = time()
+        line = measure(r)
+        open(io -> println(io, csvline(line)), out, "a")
+        println(rpad(r.id, 24), " ", rpad(line[:status], 7), " min ", get(line, :min_ns, "-"), " ns, ", get(line, :nsamples, 0),
+                " samples, ", round(time() - t, digits=1), " s", isempty(line[:message]) ? "" : "  " * line[:message])
+        flush(stdout)
+    end
+end
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    main(ARGS)
+end
