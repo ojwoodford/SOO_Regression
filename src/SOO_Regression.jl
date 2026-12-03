@@ -16,6 +16,7 @@ export addcolumn
 
 include("checkout.jl")
 include("table.jl")
+include("site.jl")
 include("run.jl")
 
 end

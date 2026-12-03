@@ -96,11 +96,13 @@ end
 
 gitrepo(root, args...) = readchomp(`git -C $root $args`)
 
-# Regenerates results/timings.csv from the stored columns
+# Regenerates results/timings.csv and docs/index.html from the stored columns
 function regenerate(root::AbstractString)
     rl = loadrows()
     columns = readcolumns(root)
     writetimings(joinpath(root, "results", "timings.csv"), String[r.id for r in rl.rows], columns)
+    mkpath(joinpath(root, "docs"))
+    write(joinpath(root, "docs", "index.html"), sitehtml(rl, columns))
     return nothing
 end
 
@@ -184,7 +186,7 @@ function addcolumn(label::AbstractString; packages=(), highver::Bool=true,
     open(io -> TOML.print(io, meta; sorted=true), joinpath(dir, "column.toml"), "w")
 
     regenerate(root)
-    gitrepo(root, "add", "--", relpath(dir, root), "results/timings.csv")
+    gitrepo(root, "add", "--", relpath(dir, root), "results/timings.csv", "docs/index.html")
     gitrepo(root, "commit", "-q", "-m", "Column: $label")
     push && gitrepo(root, "push", "origin", "main")
     return dir
