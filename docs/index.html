@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOO_Regression</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;margin:1.5em;color:#1b1b1b;background:#fff;font-size:14px}
+h1{font-size:1.4em;margin:0 0 .3em}
+p.intro{max-width:60em;line-height:1.45}
+table{border-collapse:collapse;margin-top:1em}
+th,td{border:1px solid #d6d6d6;padding:.3em .5em;vertical-align:top;text-align:left}
+thead th{background:#f3f3f3;position:sticky;top:0}
+tr.group th{background:#e9eef5;text-align:left;font-size:1.05em}
+td.id{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+td.desc{max-width:28em}
+td.settings,td.parent{font-size:.85em;color:#444;max-width:18em}
+td.cell{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:7em}
+td.cell .ratio{font-size:.85em;color:#555}
+td.slower{background:#fbe3e1}
+td.faster{background:#e1f3e3}
+td.na{color:#888;text-align:center}
+td.failed{color:#a40000;font-weight:bold;text-align:center}
+.flag{color:#b26b00}
+tr.cal td{background:#fafafa;font-style:italic}
+th.col{min-width:9em}
+th.col dl{font-weight:normal;font-size:.8em;margin:.4em 0 0}
+th.col dt{font-weight:bold}
+th.col dd{margin:0 0 .2em .5em}
+.local{color:#a40000}
+.warn{color:#a40000;font-weight:normal;font-size:.85em}
+.controls{margin:.5em 0}
+</style></head><body>
+<h1>SOO_Regression: speed regression table</h1>
+<p class="intro">The speed of SecondOrderOptimization.jl and its sibling packages (BlockLinearSystems, DampedLinearSolve,
+FastNorm, NLLSModel, OptimizationVariableInterface, SIRBSDispatch), compared only against their own earlier checkouts.
+One row per test, one column per checkout. A cell is the <strong>minimum</strong> time of the row's samples, with its
+ratio to the reference column: ▲ slower, ▼ faster, coloured beyond 5 %; ⚑ marks a run whose
+iteration count or final cost (beyond 1.0e-8 relative) differs from the reference's. Hover over a cell for
+details; open a column's header for its packages and machine. Each row differs from its parent in the setting its
+description names.</p>
+<p class="intro"><strong>Times are comparable only between columns taken on one machine.</strong>
+The first column's machine: Apple M1 Pro, 10 cores, macOS 27.2.1. A column taken on another is marked.</p>
+<p class="controls" id="controls" hidden>Reference column: <select id="ref"><option value="prev" selected>the previous column</option>
+<option value="1">NLLSModel 0.1.0, SOO 0.2.0</option>
+</select></p>
+<table id="table"><thead><tr><th>Row</th><th>Description</th><th>Parent</th><th>Settings</th>
+<th class="col" data-col="1"><details><summary><span class="label">NLLSModel 0.1.0, SOO 0.2.0</span><br><span class="date">2026-12-03 09:56</span></summary><dl>
+<dt>BlockLinearSystems</dt><dd>0.3.2, tree ff52bafea7, registry</dd>
+<dt>DampedLinearSolve</dt><dd>0.1.1, tree 21e5eff5fb, registry</dd>
+<dt>FastNorm</dt><dd>0.3.2, tree 9529c0eff7, registry</dd>
+<dt>NLLSModel</dt><dd>0.1.0, tree 3c852916b1, registry (given 0.1.0)</dd>
+<dt>OptimizationVariableInterface</dt><dd>0.3.0, tree 597454649d, registry</dd>
+<dt>SIRBSDispatch</dt><dd>0.1.2, tree b002505466, registry</dd>
+<dt>SecondOrderOptimization</dt><dd>0.2.0, tree 0a53eef63f, registry (given 0.2.0)</dd>
+<dt>Julia</dt><dd>1.13.4</dd>
+<dt>Machine</dt><dd>Apple M1 Pro, 10 cores (10 logical), macOS 27.2.1</dd>
+<dt>highver</dt><dd>true</dd>
+<dt>Also running</dt><dd>none</dd>
+<dt>Suite</dt><dd>7f5ebc0542</dd>
+</dl></details>
+</th>
+</tr></thead><tbody>
+<tr class="group"><th colspan="5">Machine drift (not a test)</th></tr>
+<tr class="cal" data-id="cal"><td class="id">cal</td><td class="desc">the machine's drift, not a test: a loop Cholesky of a fixed 200×200 matrix, plain Julia, no BLAS</td><td class="parent">–</td><td class="settings">–</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="693209" title="median 695 µs, 200 samples, 0 bytes allocated"><span class="t">693 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Static system, optimizer alone</th></tr>
+<tr data-id="S/opt"><td class="id">S/opt</td><td class="desc">Rosenbrock, 2 variables, static start, HessianObjective with an in-place fdf!, Newton</td><td class="parent">–</td><td class="settings">opt, problem S: hessian, auto, newton, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="500" data-it="7" data-cost="0.0" title="median 583 ns, 200 samples, 432 bytes allocated, 7 iterations, final cost 0.0"><span class="t">500 ns</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="S/opt/lm"><td class="id">S/opt/lm</td><td class="desc">as S/opt, Levenberg–Marquardt</td><td class="parent">S/opt<br>differs in: iterator</td><td class="settings">opt, problem S: hessian, auto, levenbergmarquardt, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3625" data-it="23" data-cost="0.0" title="median 3.83 µs, 200 samples, 608 bytes allocated, 23 iterations, final cost 0.0"><span class="t">3.62 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="S/opt/lm_dtd"><td class="id">S/opt/lm_dtd</td><td class="desc">as S/opt, Levenberg–Marquardt with DᵀD damping</td><td class="parent">S/opt<br>differs in: iterator</td><td class="settings">opt, problem S: hessian, auto, levenbergmarquardt_dtd, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3834" data-it="23" data-cost="1.9721522630525295e-31" title="median 4.08 µs, 200 samples, 688 bytes allocated, 23 iterations, final cost 1.9721522630525295e-31"><span class="t">3.83 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="S/opt/dogleg"><td class="id">S/opt/dogleg</td><td class="desc">as S/opt, dogleg</td><td class="parent">S/opt<br>differs in: iterator</td><td class="settings">opt, problem S: hessian, auto, dogleg, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="2875" data-it="23" data-cost="0.0" title="median 2.96 µs, 200 samples, 704 bytes allocated, 23 iterations, final cost 0.0"><span class="t">2.88 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">End to end</th></tr>
+<tr data-id="M3/opt"><td class="id">M3/opt</td><td class="desc">multilateration, d = 3: one static variable, static 3×3 system</td><td class="parent">–</td><td class="settings">opt, problem M3: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="2542" data-it="5" data-cost="0.0005870877136537919" title="median 2.62 µs, 200 samples, 2272 bytes allocated, 5 iterations, final cost 0.0005870877136537919"><span class="t">2.54 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="M16/opt"><td class="id">M16/opt</td><td class="desc">multilateration, d = 16: one static variable, static 16×16 system</td><td class="parent">–</td><td class="settings">opt, problem M16: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="60167" data-it="6" data-cost="0.0027880782073794884" title="median 61.6 µs, 200 samples, 15056 bytes allocated, 6 iterations, final cost 0.0027880782073794884"><span class="t">60.2 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="D/opt"><td class="id">D/opt</td><td class="desc">dense Rosenbrock, n = 256: dense Hessian, Cholesky</td><td class="parent">–</td><td class="settings">opt, problem D: hessian, storage dense, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="14279708" data-it="7" data-cost="0.0" title="median 14.6 ms, 200 samples, 10259120 bytes allocated, 7 iterations, final cost 0.0"><span class="t">14.3 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/opt"><td class="id">P/opt</td><td class="desc">pose chain with loop closures: sparse Hessian, Cholesky</td><td class="parent">–</td><td class="settings">opt, problem P: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="137293375" data-it="5" data-cost="0.10650932917166733" title="median 149 ms, 49 samples, 396182720 bytes allocated, 5 iterations, final cost 0.10650932917166733"><span class="t">137 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/opt"><td class="id">B/opt</td><td class="desc">bundle adjustment, 64 cameras, 256 points, no elimination: sparse Hessian, Cholesky</td><td class="parent">–</td><td class="settings">opt, problem B: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="103955583" data-it="4" data-cost="2.907776600292707e-28" title="median 108 ms, 69 samples, 149981504 bytes allocated, 4 iterations, final cost 2.907776600292707e-28"><span class="t">104 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="C/opt"><td class="id">C/opt</td><td class="desc">exponential curve fit, 65536 points, analytic Jacobian: one static variable</td><td class="parent">–</td><td class="settings">opt, problem C: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="4268417" data-it="6" data-cost="13.173597408714205" title="median 4.4 ms, 200 samples, 2272 bytes allocated, 6 iterations, final cost 13.173597408714205"><span class="t">4.27 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Linear-system fill</th></tr>
+<tr data-id="M3/fill"><td class="id">M3/fill</td><td class="desc">one fdf! of M3 at the start (static system)</td><td class="parent">–</td><td class="settings">fill, problem M3: hessian, storage auto, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="83" title="median 125 ns, 200 samples, 80 bytes allocated"><span class="t">83 ns</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="M16/fill"><td class="id">M16/fill</td><td class="desc">one fdf! of M16 at the start (static system)</td><td class="parent">–</td><td class="settings">fill, problem M16: hessian, storage auto, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="5666" title="median 5.71 µs, 200 samples, 80 bytes allocated"><span class="t">5.67 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="D/fill"><td class="id">D/fill</td><td class="desc">one fdf! of D at the start (dense Hessian)</td><td class="parent">–</td><td class="settings">fill, problem D: hessian, storage dense, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="429709" title="median 442 µs, 200 samples, 176 bytes allocated"><span class="t">430 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/fill"><td class="id">P/fill</td><td class="desc">one fdf! of P at the start (sparse Hessian)</td><td class="parent">–</td><td class="settings">fill, problem P: hessian, storage sparse, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3854083" title="median 3.9 ms, 200 samples, 304 bytes allocated"><span class="t">3.85 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/fill"><td class="id">B/fill</td><td class="desc">one fdf! of B at the start (sparse Hessian, no elimination)</td><td class="parent">–</td><td class="settings">fill, problem B: hessian, storage sparse, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3391667" title="median 3.46 ms, 200 samples, 4849968 bytes allocated"><span class="t">3.39 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Iterators</th></tr>
+<tr data-id="D/opt/lm_dtd"><td class="id">D/opt/lm_dtd</td><td class="desc">as D/opt, Levenberg–Marquardt with DᵀD damping</td><td class="parent">D/opt<br>differs in: iterator</td><td class="settings">opt, problem D: hessian, storage dense, cholesky, levenbergmarquardt_dtd, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="14272500" data-it="7" data-cost="0.0" title="median 14.6 ms, 200 samples, 10263360 bytes allocated, 7 iterations, final cost 0.0"><span class="t">14.3 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="D/opt/dogleg"><td class="id">D/opt/dogleg</td><td class="desc">as D/opt, dogleg</td><td class="parent">D/opt<br>differs in: iterator</td><td class="settings">opt, problem D: hessian, storage dense, cholesky, dogleg, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="12609791" data-it="7" data-cost="0.0" title="median 12.9 ms, 200 samples, 10263376 bytes allocated, 7 iterations, final cost 0.0"><span class="t">12.6 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="D/opt/newton"><td class="id">D/opt/newton</td><td class="desc">as D/opt, Newton</td><td class="parent">D/opt<br>differs in: iterator</td><td class="settings">opt, problem D: hessian, storage dense, cholesky, newton, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="11267834" data-it="6" data-cost="0.0" title="median 11.6 ms, 200 samples, 9206032 bytes allocated, 6 iterations, final cost 0.0"><span class="t">11.3 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Jacobian formulation</th></tr>
+<tr data-id="DJ/opt"><td class="id">DJ/opt</td><td class="desc">as D/opt, Jacobian formulation, and so QR (Cholesky is the parent's solver)</td><td class="parent">D/opt<br>differs in: formulation, linsolver</td><td class="settings">opt, problem D: jacobian, storage dense, qr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1462301291" data-it="7" data-cost="0.0" title="median 1.47 s, 6 samples, 207911824 bytes allocated, 7 iterations, final cost 0.0"><span class="t">1.46 s</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="PJ/opt"><td class="id">PJ/opt</td><td class="desc">as P/opt, Jacobian formulation, and so QR (a sparse Jacobian takes no Cholesky)</td><td class="parent">P/opt<br>differs in: formulation, linsolver</td><td class="settings">opt, problem P: jacobian, storage sparse, qr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="348983542" data-it="5" data-cost="0.10650932917166732" title="median 388 ms, 21 samples, 353975488 bytes allocated, 5 iterations, final cost 0.10650932917166732"><span class="t">349 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/opt"><td class="id">BJ/opt</td><td class="desc">as B/opt, Jacobian formulation, and so QR (a sparse Jacobian takes no Cholesky)</td><td class="parent">B/opt<br>differs in: formulation, linsolver</td><td class="settings">opt, problem B: jacobian, storage sparse, qr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1362120667" data-it="4" data-cost="2.7462708855059187e-28" title="median 1.37 s, 6 samples, 460774752 bytes allocated, 4 iterations, final cost 2.7462708855059187e-28"><span class="t">1.36 s</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="CJ/opt"><td class="id">CJ/opt</td><td class="desc">as C/opt, Jacobian formulation, and QR (the parent's solver is :auto)</td><td class="parent">C/opt<br>differs in: formulation, linsolver</td><td class="settings">opt, problem C: jacobian, storage auto, qr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="14054583" data-it="6" data-cost="13.17359740871421" title="median 14.5 ms, 200 samples, 13672336 bytes allocated, 6 iterations, final cost 13.17359740871421"><span class="t">14.1 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="DJ/fill"><td class="id">DJ/fill</td><td class="desc">one resjac! of D at the start (dense Jacobian)</td><td class="parent">D/fill<br>differs in: formulation</td><td class="settings">fill, problem D: jacobian, storage dense, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1123666" title="median 1.23 ms, 200 samples, 208 bytes allocated"><span class="t">1.12 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="PJ/fill"><td class="id">PJ/fill</td><td class="desc">one resjac! of P at the start (sparse Jacobian)</td><td class="parent">P/fill<br>differs in: formulation</td><td class="settings">fill, problem P: jacobian, storage sparse, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3130708" title="median 3.19 ms, 200 samples, 256 bytes allocated"><span class="t">3.13 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/fill"><td class="id">BJ/fill</td><td class="desc">one resjac! of B at the start (sparse Jacobian, no elimination)</td><td class="parent">B/fill<br>differs in: formulation</td><td class="settings">fill, problem B: jacobian, storage sparse, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="2490708" title="median 2.66 ms, 200 samples, 3408128 bytes allocated"><span class="t">2.49 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Linear solvers</th></tr>
+<tr data-id="D/opt/ldl"><td class="id">D/opt/ldl</td><td class="desc">as D/opt, LDLᵀ</td><td class="parent">D/opt<br>differs in: linsolver</td><td class="settings">opt, problem D: hessian, storage dense, ldl, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="17172500" data-it="7" data-cost="0.0" title="median 17.5 ms, 200 samples, 10916752 bytes allocated, 7 iterations, final cost 0.0"><span class="t">17.2 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/opt/ldl"><td class="id">P/opt/ldl</td><td class="desc">as P/opt, LDLᵀ</td><td class="parent">P/opt<br>differs in: linsolver</td><td class="settings">opt, problem P: hessian, storage sparse, ldl, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="82956084" data-it="5" data-cost="0.10650932917166733" title="median 84.3 ms, 85 samples, 136968480 bytes allocated, 5 iterations, final cost 0.10650932917166733"><span class="t">83 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/opt/cg"><td class="id">P/opt/cg</td><td class="desc">as P/opt, conjugate gradients (Krylov.jl, its default tolerance)</td><td class="parent">P/opt<br>differs in: linsolver</td><td class="settings">opt, problem P: hessian, storage sparse, cg, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="432172083" data-it="5" data-cost="0.1065093291716682" title="median 441 ms, 18 samples, 89421600 bytes allocated, 5 iterations, final cost 0.1065093291716682"><span class="t">432 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/opt/minres"><td class="id">P/opt/minres</td><td class="desc">as P/opt, MINRES (Krylov.jl, its default tolerance)</td><td class="parent">P/opt<br>differs in: linsolver</td><td class="settings">opt, problem P: hessian, storage sparse, minres, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="503035167" data-it="5" data-cost="0.10650932917167759" title="median 508 ms, 16 samples, 90208224 bytes allocated, 5 iterations, final cost 0.10650932917167759"><span class="t">503 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="DJ/opt/cholesky"><td class="id">DJ/opt/cholesky</td><td class="desc">as DJ/opt, Cholesky of the normal equations</td><td class="parent">DJ/opt<br>differs in: linsolver</td><td class="settings">opt, problem D: jacobian, storage dense, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="472223083" data-it="7" data-cost="0.0" title="median 472 ms, 17 samples, 140167472 bytes allocated, 7 iterations, final cost 0.0"><span class="t">472 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="DJ/opt/ldl"><td class="id">DJ/opt/ldl</td><td class="desc">as DJ/opt, LDLᵀ of the normal equations</td><td class="parent">DJ/opt<br>differs in: linsolver</td><td class="settings">opt, problem D: jacobian, storage dense, ldl, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="474608750" data-it="7" data-cost="0.0" title="median 475 ms, 17 samples, 140825088 bytes allocated, 7 iterations, final cost 0.0"><span class="t">475 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="DJ/opt/lsmr"><td class="id">DJ/opt/lsmr</td><td class="desc">as DJ/opt, LSMR (Krylov.jl, its default tolerance)</td><td class="parent">DJ/opt<br>differs in: linsolver</td><td class="settings">opt, problem D: jacobian, storage dense, lsmr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="564429792" data-it="7" data-cost="4.5044236747665e-26" title="median 567 ms, 15 samples, 141108624 bytes allocated, 7 iterations, final cost 4.5044236747665e-26"><span class="t">564 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="PJ/opt/lsmr"><td class="id">PJ/opt/lsmr</td><td class="desc">as PJ/opt, LSMR (Krylov.jl, its default tolerance)</td><td class="parent">PJ/opt<br>differs in: linsolver</td><td class="settings">opt, problem P: jacobian, storage sparse, lsmr, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="764393875" data-it="6" data-cost="0.10650932917169009" title="median 767 ms, 11 samples, 48004256 bytes allocated, 6 iterations, final cost 0.10650932917169009"><span class="t">764 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Elimination</th></tr>
+<tr data-id="B/opt/elim_dense"><td class="id">B/opt/elim_dense</td><td class="desc">as B/opt, points eliminated, and so a dense reduced system (the parent's storage, sparse, is of the full Hessian)</td><td class="parent">B/opt<br>differs in: reduction, storage</td><td class="settings">opt, problem B: hessian, storage dense, cholesky, levenbergmarquardt, reduction eliminate, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="54691375" data-it="4" data-cost="2.8595316195756673e-28" title="median 56.9 ms, 130 samples, 59316512 bytes allocated, 4 iterations, final cost 2.8595316195756673e-28"><span class="t">54.7 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/opt/elim_sparse"><td class="id">B/opt/elim_sparse</td><td class="desc">as B/opt/elim_dense, sparse reduced system</td><td class="parent">B/opt/elim_dense<br>differs in: storage</td><td class="settings">opt, problem B: hessian, storage sparse, cholesky, levenbergmarquardt, reduction eliminate, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="69933125" data-it="4" data-cost="2.7751938234427523e-28" title="median 73.8 ms, 99 samples, 118072960 bytes allocated, 4 iterations, final cost 2.7751938234427523e-28"><span class="t">69.9 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/opt/elim"><td class="id">BJ/opt/elim</td><td class="desc">as BJ/opt, points eliminated (by QR)</td><td class="parent">BJ/opt<br>differs in: reduction</td><td class="settings">opt, problem B: jacobian, storage sparse, qr, levenbergmarquardt, reduction eliminate, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1621734583" data-it="4" data-cost="2.780825025923069e-28" title="median 1.62 s, 5 samples, 1262602112 bytes allocated, 4 iterations, final cost 2.780825025923069e-28"><span class="t">1.62 s</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/fill/elim"><td class="id">B/fill/elim</td><td class="desc">as B/fill, points eliminated, and so a dense reduced system (the parent's storage, sparse, is of the full Hessian)</td><td class="parent">B/fill<br>differs in: reduction, storage</td><td class="settings">fill, problem B: hessian, storage dense, reduction eliminate, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="2702542" title="median 2.79 ms, 200 samples, 6685184 bytes allocated"><span class="t">2.7 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/fill/elim"><td class="id">BJ/fill/elim</td><td class="desc">as BJ/fill, points eliminated</td><td class="parent">BJ/fill<br>differs in: reduction</td><td class="settings">fill, problem B: jacobian, storage sparse, reduction eliminate, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="3182084" title="median 3.37 ms, 200 samples, 3408960 bytes allocated"><span class="t">3.18 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Robust costs</th></tr>
+<tr data-id="C/opt/huber"><td class="id">C/opt/huber</td><td class="desc">as C/opt, with SOB's robust data (30 % outliers) and a Huber kernel (Huber2oKernel, width 0.05): data and kernel both differ</td><td class="parent">C/opt<br>differs in: problem</td><td class="settings">opt, problem C_huber: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="13025583" data-it="10" data-cost="956.8579864380887" title="median 13.2 ms, 200 samples, 2272 bytes allocated, 10 iterations, final cost 956.8579864380887"><span class="t">13 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="C/opt/adaptive"><td class="id">C/opt/adaptive</td><td class="desc">as C/opt/huber, an adaptive kernel (GaussianPlusUniform, no adaptive Huber exists) whose parameters are optimized with the curve: two variables, so no static system</td><td class="parent">C/opt/huber<br>differs in: problem</td><td class="settings">opt, problem C_adaptive: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="95918250" data-it="15" data-cost="-61995.17753987451" title="median 96.3 ms, 83 samples, 2908768 bytes allocated, 15 iterations, final cost -61995.17753987451"><span class="t">95.9 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Derivatives</th></tr>
+<tr data-id="C/opt/autodiff"><td class="id">C/opt/autodiff</td><td class="desc">as C/opt, derivatives by autodiff (SOB's residual, no computeresjac)</td><td class="parent">C/opt<br>differs in: problem</td><td class="settings">opt, problem C_autodiff: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="6315792" data-it="6" data-cost="13.173597408714205" title="median 6.39 ms, 200 samples, 2272 bytes allocated, 6 iterations, final cost 13.173597408714205"><span class="t">6.32 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Costs</th></tr>
+<tr data-id="R/opt"><td class="id">R/opt</td><td class="desc">Rosenbrock as a non-residual cost (AbstractCost, computecostgradhess), one static variable</td><td class="parent">–</td><td class="settings">opt, problem R: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="6375" data-it="23" data-cost="0.0" title="median 6.58 µs, 200 samples, 2112 bytes allocated, 23 iterations, final cost 0.0"><span class="t">6.38 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="RT/fill"><td class="id">RT/fill</td><td class="desc">one fdf! of a chain of run-time-sized 2-vectors (sparse Hessian)</td><td class="parent">–</td><td class="settings">fill, problem RT: hessian, storage sparse, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1308000" title="median 1.41 ms, 200 samples, 1670656 bytes allocated"><span class="t">1.31 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/fill/fixedcams"><td class="id">B/fill/fixedcams</td><td class="desc">as B/fill, cameras fixed (unfixed = the points)</td><td class="parent">B/fill<br>differs in: unfixed</td><td class="settings">fill, problem B: hessian, storage sparse, reduction none, Float64, numthreads 1, unfixed points</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1365750" title="median 1.39 ms, 200 samples, 4849968 bytes allocated"><span class="t">1.37 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Single variables</th></tr>
+<tr data-id="L/singles"><td class="id">L/singles</td><td class="desc">optimizesingles!: 1024 landmarks, each with its own 4 fixed cameras, each optimized alone</td><td class="parent">–</td><td class="settings">singles, problem L: hessian, auto, levenbergmarquardt, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="4367000" data-it="4123" data-cost="0.0026083393224956234" title="median 4.43 ms, 200 samples, 8583920 bytes allocated, 4123 iterations, final cost 0.0026083393224956234"><span class="t">4.37 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Workspace reuse</th></tr>
+<tr data-id="M3/opt/workspace"><td class="id">M3/opt/workspace</td><td class="desc">as M3/opt, with a ModelWorkspace built once, outside the timed region, and reused</td><td class="parent">M3/opt<br>differs in: workspace</td><td class="settings">opt, problem M3: hessian, storage auto, auto, levenbergmarquardt, reduction none, Float64, numthreads 1, ModelWorkspace</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1291" data-it="5" data-cost="0.0005870877136537919" title="median 1.33 µs, 200 samples, 0 bytes allocated, 5 iterations, final cost 0.0005870877136537919"><span class="t">1.29 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Conditioning</th></tr>
+<tr data-id="O/opt"><td class="id">O/opt</td><td class="desc">ODE boundary-value problem, n = 4096: sparse Hessian, Cholesky</td><td class="parent">–</td><td class="settings">opt, problem O: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="4126833" data-it="5" data-cost="7.535495189510563e-27" title="median 4.56 ms, 200 samples, 13031184 bytes allocated, 5 iterations, final cost 7.535495189510563e-27"><span class="t">4.13 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">8 threads</th></tr>
+<tr data-id="P/opt@8"><td class="id">P/opt@8</td><td class="desc">as P/opt, 8 threads</td><td class="parent">P/opt<br>differs in: numthreads</td><td class="settings">opt, problem P: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="143332125" data-it="5" data-cost="0.10650932917166735" title="median 168 ms, 48 samples, 416034416 bytes allocated, 5 iterations, final cost 0.10650932917166735"><span class="t">143 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/fill@8"><td class="id">P/fill@8</td><td class="desc">as P/fill, 8 threads</td><td class="parent">P/fill<br>differs in: numthreads</td><td class="settings">fill, problem P: hessian, storage sparse, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="2043083" title="median 2.11 ms, 200 samples, 912 bytes allocated"><span class="t">2.04 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="PJ/opt@8"><td class="id">PJ/opt@8</td><td class="desc">as PJ/opt, 8 threads</td><td class="parent">PJ/opt<br>differs in: numthreads</td><td class="settings">opt, problem P: jacobian, storage sparse, qr, levenbergmarquardt, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="344804250" data-it="5" data-cost="0.10650932917166733" title="median 370 ms, 22 samples, 383253920 bytes allocated, 5 iterations, final cost 0.10650932917166733"><span class="t">345 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="PJ/fill@8"><td class="id">PJ/fill@8</td><td class="desc">as PJ/fill, 8 threads</td><td class="parent">PJ/fill<br>differs in: numthreads</td><td class="settings">fill, problem P: jacobian, storage sparse, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="446792" title="median 448 µs, 200 samples, 256 bytes allocated"><span class="t">447 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/opt@8"><td class="id">B/opt@8</td><td class="desc">as B/opt, 8 threads</td><td class="parent">B/opt<br>differs in: numthreads</td><td class="settings">opt, problem B: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="114850333" data-it="4" data-cost="2.886253210002114e-28" title="median 155 ms, 52 samples, 157827808 bytes allocated, 4 iterations, final cost 2.886253210002114e-28"><span class="t">115 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/fill@8"><td class="id">B/fill@8</td><td class="desc">as B/fill, 8 threads</td><td class="parent">B/fill<br>differs in: numthreads</td><td class="settings">fill, problem B: hessian, storage sparse, reduction none, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1192209" title="median 1.28 ms, 200 samples, 4850576 bytes allocated"><span class="t">1.19 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/opt/elim_dense@8"><td class="id">B/opt/elim_dense@8</td><td class="desc">as B/opt/elim_dense, 8 threads</td><td class="parent">B/opt/elim_dense<br>differs in: numthreads</td><td class="settings">opt, problem B: hessian, storage dense, cholesky, levenbergmarquardt, reduction eliminate, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="159927291" data-it="4" data-cost="2.9256422207670007e-28" title="median 190 ms, 42 samples, 73558064 bytes allocated, 4 iterations, final cost 2.9256422207670007e-28"><span class="t">160 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/fill/elim@8"><td class="id">B/fill/elim@8</td><td class="desc">as B/fill/elim, 8 threads</td><td class="parent">B/fill/elim<br>differs in: numthreads</td><td class="settings">fill, problem B: hessian, storage dense, reduction eliminate, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="950792" title="median 1 ms, 200 samples, 6685936 bytes allocated"><span class="t">951 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/opt/elim@8"><td class="id">BJ/opt/elim@8</td><td class="desc">as BJ/opt/elim, 8 threads</td><td class="parent">BJ/opt/elim<br>differs in: numthreads</td><td class="settings">opt, problem B: jacobian, storage sparse, qr, levenbergmarquardt, reduction eliminate, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1022632791" data-it="4" data-cost="2.780825025923069e-28" title="median 1.1 s, 8 samples, 1279019680 bytes allocated, 4 iterations, final cost 2.780825025923069e-28"><span class="t">1.02 s</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="BJ/fill/elim@8"><td class="id">BJ/fill/elim@8</td><td class="desc">as BJ/fill/elim, 8 threads</td><td class="parent">BJ/fill/elim<br>differs in: numthreads</td><td class="settings">fill, problem B: jacobian, storage sparse, reduction eliminate, Float64, numthreads 8</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="768625" title="median 781 µs, 200 samples, 3408960 bytes allocated"><span class="t">769 µs</span><br><span class="ratio"></span></td>
+</tr>
+<tr class="group"><th colspan="5">Single precision</th></tr>
+<tr data-id="D/opt/f32"><td class="id">D/opt/f32</td><td class="desc">as D/opt, Float32 linear system</td><td class="parent">D/opt<br>differs in: precision</td><td class="settings">opt, problem D: hessian, storage dense, cholesky, levenbergmarquardt, reduction none, Float32, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="13711834" data-it="7" data-cost="0.0" title="median 13.8 ms, 200 samples, 8946496 bytes allocated, 7 iterations, final cost 0.0"><span class="t">13.7 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="P/opt/f32"><td class="id">P/opt/f32</td><td class="desc">as P/opt, Float32 linear system</td><td class="parent">P/opt<br>differs in: precision</td><td class="settings">opt, problem P: hessian, storage sparse, cholesky, levenbergmarquardt, reduction none, Float32, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="132804333" data-it="5" data-cost="0.10650932917166747" title="median 135 ms, 51 samples, 310772960 bytes allocated, 5 iterations, final cost 0.10650932917166747"><span class="t">133 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="B/opt/elim_dense/f32"><td class="id">B/opt/elim_dense/f32</td><td class="desc">as B/opt/elim_dense, Float32 linear system</td><td class="parent">B/opt/elim_dense<br>differs in: precision</td><td class="settings">opt, problem B: hessian, storage dense, cholesky, levenbergmarquardt, reduction eliminate, Float32, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="44195375" data-it="4" data-cost="6.45313957044692e-22" title="median 46.2 ms, 171 samples, 47179040 bytes allocated, 4 iterations, final cost 6.45313957044692e-22"><span class="t">44.2 ms</span><br><span class="ratio"></span></td>
+</tr>
+<tr data-id="DJ/opt/f32"><td class="id">DJ/opt/f32</td><td class="desc">as DJ/opt, Float32 linear system</td><td class="parent">DJ/opt<br>differs in: precision</td><td class="settings">opt, problem D: jacobian, storage dense, qr, levenbergmarquardt, reduction none, Float32, numthreads 1</td>
+<td class="cell ok " data-col="1" data-status="ok" data-ns="1009303125" data-it="7" data-cost="0.0" title="median 1.01 s, 8 samples, 106004496 bytes allocated, 7 iterations, final cost 0.0"><span class="t">1.01 s</span><br><span class="ratio"></span></td>
+</tr>
+</tbody></table>
+<script>
+(function(){
+  var T=0.05, C=1.0e-8;
+  document.getElementById('controls').hidden=false;
+  function f(x){return x==null?null:parseFloat(x);}
+  function traj(a,b){
+    var ia=f(a.dataset.it), ib=f(b.dataset.it), ca=f(a.dataset.cost), cb=f(b.dataset.cost);
+    if(ia!=null&&ib!=null&&ia!=ib) return true;
+    if(ca!=null&&cb!=null&&Math.abs(ca-cb)>C*Math.max(Math.abs(ca),Math.abs(cb),1e-300)) return true;
+    return false;
+  }
+  function desc(c){return c.dataset.it+' iterations, final cost '+c.dataset.cost;}
+  function update(){
+    var v=document.getElementById('ref').value;
+    document.querySelectorAll('#table tbody tr[data-id]').forEach(function(tr){
+      var cells=tr.querySelectorAll('td.cell');
+      cells.forEach(function(td){
+        if(td.dataset.status!=='ok') return;
+        var i=parseInt(td.dataset.col), j=(v==='prev')?i-1:parseInt(v);
+        var ref=tr.querySelector('td.cell[data-col="'+j+'"]');
+        var r=td.querySelector('.ratio'), old=td.querySelector('.flag');
+        if(old) old.remove();
+        td.classList.remove('slower','faster','same');
+        r.textContent='';
+        if(!ref||j===i||ref.dataset.status!=='ok') return;
+        var q=parseFloat(td.dataset.ns)/parseFloat(ref.dataset.ns);
+        var cls=Math.abs(q-1)<=T?'same':(q>1?'slower':'faster');
+        td.classList.add(cls);
+        r.textContent='×'+q.toFixed(2)+(cls==='slower'?' ▲':cls==='faster'?' ▼':'');
+        if(traj(td,ref)){
+          var s=document.createElement('span'); s.className='flag'; s.textContent='⚑';
+          s.title='trajectory differs: this column '+desc(td)+'; reference '+desc(ref);
+          td.appendChild(document.createTextNode(' ')); td.appendChild(s);
+        }
+      });
+    });
+  }
+  document.getElementById('ref').addEventListener('change',update);
+})();
+</script>
+</body></html>
