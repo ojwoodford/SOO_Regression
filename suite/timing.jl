@@ -1,21 +1,77 @@
 # The sampling loop and the calibration kernel. Plain Julia: no package, so that nothing here constrains a column's
 # resolution.
 
-# Samples until `budget` seconds have been spent (preparation included) or `maxsamples` taken, at least `minsamples`.
-# `prepare()` makes a sample's fresh state outside the timed region; `run(state)` is timed with `time_ns` and its value
-# from the last sample is returned.
-function sampletimes(run::R, prepare::P; budget::Float64=8.0, maxsamples::Int=200, minsamples::Int=3) where {R, P}
-    times = UInt64[]
-    start = time_ns()
-    last = nothing
-    while length(times) < minsamples || (length(times) < maxsamples && (time_ns() - start) < budget * 1e9)
-        state = prepare()
-        t0 = time_ns()
-        last = run(state)
-        t1 = time_ns()
-        push!(times, t1 - t0)
+# Batched timing for short rows (SOO_Regression-fixes.md, default 5). The clock steps in about 42 ns, so a run shorter
+# than about 1 µs is not resolved. When one run takes less than BATCH_BELOW_NS, each sample times a batch of k
+# consecutive runs and records the batch's time divided by k, with k the smallest power of two that makes a batch at
+# least BATCH_MIN_NS. Each run in a batch starts from its own fresh state, prepared before the batch is timed.
+const BATCH_BELOW_NS = 10_000
+const BATCH_MIN_NS = 100_000
+const PROBE_RUNS = 5
+
+# The smallest power of two k for which `timebatch(k)`, the time of a batch of k runs in ns, is at least `minimum_ns`
+function batchsize(timebatch; minimum_ns::Real=BATCH_MIN_NS, maxk::Int=2^20)
+    k = 1
+    while timebatch(k) < minimum_ns && k < maxk
+        k *= 2
     end
-    return times, last
+    return k
+end
+
+# Times one batch: the first k states of `pool` (each a `prepare` on its own copy) are made, then `run` on each is timed
+# as one. Returns the batch's time and the last run's value.
+function timebatch(run::R, pool::Vector{F}, k::Int, clock::C) where {R, F, C}
+    states = [pool[i]() for i in 1:k]
+    t0 = clock()
+    last = run(states[1])
+    for i in 2:k
+        last = run(states[i])
+    end
+    t1 = clock()
+    return t1 - t0, last
+end
+
+# Samples until `budget` seconds have been spent (preparation included) or `maxsamples` taken, at least `minsamples`.
+# `prepare()` makes a sample's fresh state outside the timed region; `run(state)` is timed with `clock` (`time_ns`).
+# First PROBE_RUNS runs are timed one by one (the row's warm-up, before this, includes compilation, and the first run
+# after it can be slow): if the fastest took less than BATCH_BELOW_NS and `fork` is given, samples are batched. `fork()` returns a new `prepare` working on its own copy of the start, so
+# that each run of a batch has its own. Returns the times per run (ns), the value of the last run, and the batch size k.
+function sampletimes(run::R, prepare::P; fork=nothing, budget::Float64=8.0, maxsamples::Int=200, minsamples::Int=3,
+                     clock::C=time_ns) where {R, P, C}
+    single = typemax(UInt64)
+    local last
+    for _ in 1:PROBE_RUNS
+        state = prepare()
+        t0 = clock()
+        last = run(state)
+        single = min(single, clock() - t0)
+    end
+    k = 1
+    pool = nothing
+    if single < BATCH_BELOW_NS && fork !== nothing
+        pool = [fork()]
+        k = batchsize(function (n)
+                          while length(pool) < n
+                              push!(pool, fork())
+                          end
+                          return first(timebatch(run, pool, n, clock))
+                      end)
+    end
+    times = Float64[]
+    start = clock()
+    while length(times) < minsamples || (length(times) < maxsamples && (clock() - start) < budget * 1e9)
+        if k == 1
+            state = prepare()
+            t0 = clock()
+            last = run(state)
+            t1 = clock()
+            push!(times, t1 - t0)
+        else
+            t, last = timebatch(run, pool, k, clock)
+            push!(times, t / k)
+        end
+    end
+    return times, last, k
 end
 
 function median_of(x::AbstractVector)

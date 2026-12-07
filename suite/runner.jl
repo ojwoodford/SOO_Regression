@@ -63,13 +63,14 @@ struct NoEquivalent <: Exception
 end
 Base.showerror(io::IO, e::NoEquivalent) = print(io, e.reason)
 
-# What a row runs: (run, prepare), `run(prepare())` being one timed run
+# What a row runs: (run, prepare, fork), `run(prepare())` being one timed run, and `fork()` a new `prepare` that works on
+# its own copy of the start (for a batch of runs, each from its own start: timing.jl)
 function setuprow(r)
     s = r.settings
     if r.kind === :cal
         A0 = calibration_matrix()
         A = similar(A0)
-        return (A -> loop_cholesky!(A)), (() -> copyto!(A, A0))
+        return (A -> loop_cholesky!(A)), (() -> copyto!(A, A0)), (() -> (B = similar(A0); () -> copyto!(B, A0)))
     end
     reason = noequivalent(r)
     reason === nothing || throw(NoEquivalent(reason))
@@ -78,20 +79,31 @@ function setuprow(r)
     reason === nothing || throw(NoEquivalent(reason))
     if r.kind === :fill
         lin = makefill(p.model, s)
-        return (_ -> lin()), (() -> nothing)
+        # A fill does not change the start, so the runs of a batch share it
+        return (_ -> lin()), (() -> nothing), (() -> (() -> nothing))
     end
     options = makeoptions(s)
+    # A copy of the problem, with its own variables, for each run of a batch
+    copyof(p) = (q = deepcopy(p); () -> restart!(q))
     if s.problem === :S
-        return optimizeralone(p, options), (() -> nothing)
+        # The start x0 is an immutable value: the runs of a batch share it
+        return optimizeralone(p, options), (() -> nothing), (() -> (() -> nothing))
     elseif r.kind === :singles
-        return makesingles(options, BALPoint{Float64}), (() -> restart!(p))
+        return makesingles(options, BALPoint{Float64}), (() -> restart!(p)), (() -> copyof(p))
     end
     if s.workspace
         restart!(p)
         ws = makeworkspace(p.model, options, s)
-        return makeoptimizeworkspace(options, s), (() -> (restart!(p), ws))
+        # Each copy of the problem has its own workspace, built for it once, outside the timed region
+        function forkws()
+            q = deepcopy(p)
+            restart!(q)
+            wq = makeworkspace(q.model, options, s)
+            return () -> (restart!(q), wq)
+        end
+        return makeoptimizeworkspace(options, s), (() -> (restart!(p), ws)), forkws
     end
-    return makeoptimize(options, s), (() -> restart!(p))
+    return makeoptimize(options, s), (() -> restart!(p)), (() -> copyof(p))
 end
 
 # n/a: the row has no equivalent in this flavour, or the checkout does not have what the row needs (an error of these
@@ -103,9 +115,9 @@ errormessage(e) = replace(first(sprint(showerror, e), 600), r"\s+" => " ")
 # One row: build, warm up, sample. Returns the fields of its line in results.csv.
 function measure(r)
     line = Dict{Symbol, Any}(:id => r.id, :status => "ok", :message => "")
-    local run, prepare
+    local run, prepare, fork
     try
-        run, prepare = setuprow(r)
+        run, prepare, fork = setuprow(r)
         run(prepare()) # the untimed warm-up
     catch e
         line[:status] = isnotavailable(e) ? "n/a" : "failed"
@@ -115,10 +127,11 @@ function measure(r)
     end
     try
         GC.gc()
-        times, result = sampletimes(run, prepare; budget=BUDGET_SECONDS, maxsamples=MAX_SAMPLES, minsamples=MIN_SAMPLES)
+        times, result, k = sampletimes(run, prepare; fork, budget=BUDGET_SECONDS, maxsamples=MAX_SAMPLES, minsamples=MIN_SAMPLES)
         line[:min_ns] = minimum(times)
         line[:median_ns] = median_of(times)
         line[:nsamples] = length(times)
+        line[:batch] = k
         line[:allocated_bytes] = allocatedby(run, prepare())
         f = resultfields(result)
         if f !== nothing
@@ -139,7 +152,7 @@ function measure(r)
 end
 allocatedby(run::R, state) where {R} = @allocated run(state)
 
-const CSV_FIELDS = (:id, :status, :min_ns, :median_ns, :nsamples, :allocated_bytes, :iterations, :final_cost, :converged, :message)
+const CSV_FIELDS = (:id, :status, :min_ns, :median_ns, :nsamples, :batch, :allocated_bytes, :iterations, :final_cost, :converged, :message)
 csvfield(x) = x === nothing ? "" : x isa AbstractString ? "\"" * replace(x, "\"" => "\"\"") * "\"" : string(x)
 csvline(line) = join((csvfield(get(line, k, nothing)) for k in CSV_FIELDS), ",")
 
@@ -158,7 +171,7 @@ function main(args)
         line = measure(r)
         open(io -> println(io, csvline(line)), out, "a")
         println(rpad(r.id, 24), " ", rpad(line[:status], 7), " min ", get(line, :min_ns, "-"), " ns, ", get(line, :nsamples, 0),
-                " samples, ", round(time() - t, digits=1), " s", isempty(line[:message]) ? "" : "  " * line[:message])
+                " samples of ", get(line, :batch, 1), " runs, ", round(time() - t, digits=1), " s", isempty(line[:message]) ? "" : "  " * line[:message])
         flush(stdout)
     end
 end

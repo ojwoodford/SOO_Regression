@@ -83,7 +83,7 @@ function completeresults!(path::AbstractString, rows, nthreads::Integer, exitcod
         for r in rows
             r.threads == nthreads && !(r.id in have) || continue
             msg = "the $nthreads-thread measurement process ended (exit code $exitcode) before this row"
-            println(io, join([csvquote(r.id), "failed", "", "", "", "", "", "", "", csvquote(msg)], ","))
+            println(io, join([csvquote(r.id), "failed", "", "", "", "", "", "", "", "", csvquote(msg)], ","))
         end
     end
 end

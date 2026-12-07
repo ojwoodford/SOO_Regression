@@ -2,8 +2,8 @@ using SOO_Regression, Test, TOML
 const S = SOO_Regression
 
 # A results.csv line, as the suite writes it
-resultline(id, status; min_ns="", median_ns="", n="", alloc="", it="", cost="", conv="", msg="") =
-    join([S.csvquote(id), status, min_ns, median_ns, n, alloc, it, cost, conv, S.csvquote(msg)], ",")
+resultline(id, status; min_ns="", median_ns="", n="", batch="", alloc="", it="", cost="", conv="", msg="") =
+    join([S.csvquote(id), status, min_ns, median_ns, n, batch, alloc, it, cost, conv, S.csvquote(msg)], ",")
 
 # A fake column folder under root
 function fakecolumn(root, n, label, lines; machine=Dict("cpu" => "Test CPU", "physical_cores" => 4, "logical_cores" => 8, "os" => "TestOS"))

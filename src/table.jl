@@ -1,6 +1,6 @@
 # The stored columns -> the table: reading each column's folder, and writing results/timings.csv
 
-const RESULT_FIELDS = ("id", "status", "min_ns", "median_ns", "nsamples", "allocated_bytes", "iterations", "final_cost", "converged", "message")
+const RESULT_FIELDS = ("id", "status", "min_ns", "median_ns", "nsamples", "batch", "allocated_bytes", "iterations", "final_cost", "converged", "message")
 
 # CSV, as the suite writes it: fields separated by commas, a field holding a comma or a quote is quoted, quotes doubled
 function csvsplit(line::AbstractString)
