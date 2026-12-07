@@ -1,7 +1,8 @@
 # Package specifications -> a resolved environment: which checkout of each package a column uses, and the environment
 # built from them in which the measurement processes run.
 
-# Our seven packages: the only names that may be given a git revision
+# Our packages: the only names that may be given a git revision. NLLSsolver is the single package from before the split
+# (up to 5.x), which selects the suite's NLLSsolver flavour (see `flavour`).
 const OUR_PACKAGES = (
     BlockLinearSystems = "a7d4e89f-9c3b-4d0e-8f5a-5b8c7d1e4f28",
     DampedLinearSolve = "d0bc3897-303a-4c2a-8def-9d5e444f89b8",
@@ -10,18 +11,27 @@ const OUR_PACKAGES = (
     OptimizationVariableInterface = "f1c3d78e-8b2a-4c9d-9e4f-4a7b6c0d3e17",
     SIRBSDispatch = "c8e4d12a-5f3b-4a9c-8d2e-1f6b3a7c9e04",
     SecondOrderOptimization = "a3f5c71e-3b2d-4d9a-9e20-7f8e3c4b1a50",
+    NLLSsolver = "50b5cf9e-bf7a-4e29-8981-4280cbba70cb",
 )
 isours(name::AbstractString) = Symbol(name) in keys(OUR_PACKAGES)
 ouruuid(name::AbstractString) = OUR_PACKAGES[Symbol(name)]
 
 const SUITEDIR = joinpath(dirname(@__DIR__), "suite")
 
+# The suite's two flavours and their direct dependencies: the current packages (NLLSModel, SecondOrderOptimization and
+# their siblings), and NLLSsolver up to 5.x, the single package before the split
+const FLAVOURS = (current = "deps.toml", nllssolver = "deps-nllssolver.toml")
+suitedeps(flavour::Symbol) = TOML.parsefile(joinpath(SUITEDIR, FLAVOURS[flavour]))
+
+# The packages that are part of the current packages' flavour only: naming one with NLLSsolver is an error
+const SPLIT_PACKAGES = ("NLLSModel", "SecondOrderOptimization", "DampedLinearSolve", "BlockLinearSystems")
+
 """
     parsepackages(packages) -> Vector{Pair{String, Union{VersionNumber, String}}}
 
 Checks the `packages` argument of `addcolumn`: pairs of a package name and a `VersionNumber` (that version) or a
-`String` (a git revision of one of our seven packages). Throws an `ArgumentError` for anything else, and for a name
-given twice.
+`String` (a git revision of one of our packages). Throws an `ArgumentError` for anything else, for a name given twice,
+for NLLSsolver at 6.0 or above, and for NLLSsolver named with a package of the split (see `flavour`).
 """
 function parsepackages(packages)
     parsed = Pair{String, Union{VersionNumber, String}}[]
@@ -36,12 +46,42 @@ function parsepackages(packages)
             isempty(value) && throw(ArgumentError("packages: $name has an empty revision"))
             push!(parsed, String(name) => String(value))
         elseif value isa VersionNumber
+            name == "NLLSsolver" && value >= v"6" && throw(ArgumentError(nllssolver6message(value)))
             push!(parsed, String(name) => value)
         else
             throw(ArgumentError("packages: $name => $(repr(value)): expected a VersionNumber or a String (a git revision)"))
         end
     end
+    flavour(parsed) # rejects NLLSsolver named with a package of the split
     return parsed
+end
+
+nllssolver6message(v) = "packages: NLLSsolver $v: NLLSsolver 6.0 and later is a wrapper of the split packages; name the " *
+    "packages it wraps instead (" * join(SPLIT_PACKAGES, ", ") * "). NLLSsolver is supported up to 5.x, the single package"
+
+"""
+    flavour(specs) -> Symbol
+
+The suite's flavour that a column's package specifications select: `:nllssolver` when they name NLLSsolver (up to 5.x,
+the single package before the split), otherwise `:current`. NLLSsolver named together with one of the split packages
+(NLLSModel, SecondOrderOptimization, DampedLinearSolve, BlockLinearSystems) is an `ArgumentError`.
+"""
+function flavour(specs)
+    names = [first(p) for p in specs]
+    "NLLSsolver" in names || return :current
+    both = filter(in(SPLIT_PACKAGES), names)
+    isempty(both) || throw(ArgumentError("packages: NLLSsolver cannot be named with " * join(both, ", ") * ": NLLSsolver " *
+        "(up to 5.x) is the single package from before the split, and a column measures either it or the split packages " *
+        "(" * join(SPLIT_PACKAGES, ", ") * ")"))
+    return :nllssolver
+end
+
+# The version in the Project.toml of a commit of a local repository, or nothing
+function projectversion(repo::AbstractString, sha::AbstractString)
+    out = IOBuffer()
+    success(pipeline(`git --no-optional-locks -C $repo show $sha:Project.toml`; stdout=out, stderr=devnull)) || return nothing
+    v = get(TOML.parse(String(take!(out))), "version", nothing)
+    return v === nothing ? nothing : VersionNumber(v)
 end
 
 # Git, read-only, in another repository: never takes the optional index lock
@@ -90,7 +130,8 @@ end
 
 Where a column takes one package from: `source` is `:registry` (a registered version, or for a package not named,
 whatever the resolver picks there), `:localtag` (the tag `v<version>` of the local checkout, for a version the registry
-does not have) or `:localrevision` (a git revision of the local checkout). `sha` is the full SHA of a local commit.
+does not have), `:untagged` (the local `main` commit, whose Project.toml has a version neither the registry nor a tag has)
+or `:localrevision` (a git revision of the local checkout). `sha` is the full SHA of a local commit.
 """
 struct PackageChoice
     name::String
@@ -106,8 +147,10 @@ end
     choosepackages(specs, devdir) -> Vector{PackageChoice}
 
 Decision 4: a package given as a version is taken from the registry if registered there, otherwise from the tag
-`v<version>` of its local checkout `devdir/<Name>.jl`; a package given as a revision is that revision of the local
-checkout, resolved to a full SHA at once.
+`v<version>` of its local checkout `devdir/<Name>.jl`, otherwise (SOO_Regression-fixes.md, default 7) from the local
+`main` commit if its Project.toml has that version (`:untagged`); a package given as a revision is that revision of
+the local checkout, resolved to a full SHA at once. A revision of NLLSsolver whose Project.toml has a version of 6.0 or
+above is an `ArgumentError`.
 """
 function choosepackages(specs, devdir::AbstractString)
     choices = PackageChoice[]
@@ -116,16 +159,31 @@ function choosepackages(specs, devdir::AbstractString)
         repo = joinpath(devdir, name * ".jl")
         if value isa String
             sha = resolverevision(repo, value)
+            if name == "NLLSsolver"
+                v = projectversion(repo, sha)
+                v !== nothing && v >= v"6" && throw(ArgumentError(nllssolver6message("$v (revision \"$value\")")))
+            end
             push!(choices, PackageChoice(name, uuid, value, :localrevision, nothing, repo, sha))
         elseif value in registeredversions(name, uuid)
             push!(choices, PackageChoice(name, uuid, value, :registry, value, nothing, nothing))
         elseif isours(name) && isdir(repo)
-            sha = try
+            tag = try
                 resolverevision(repo, "v$value")
             catch
-                throw(ArgumentError("$name $value is not in the registry and $repo has no tag v$value"))
+                nothing
             end
-            push!(choices, PackageChoice(name, uuid, value, :localtag, value, repo, sha))
+            if tag !== nothing
+                push!(choices, PackageChoice(name, uuid, value, :localtag, value, repo, tag))
+            else
+                main = try
+                    resolverevision(repo, "main")
+                catch
+                    nothing
+                end
+                (main !== nothing && projectversion(repo, main) == value) ||
+                    throw(ArgumentError("$name $value is not in the registry, $repo has no tag v$value, and its main is not at version $value"))
+                push!(choices, PackageChoice(name, uuid, value, :untagged, value, repo, main))
+            end
         else
             throw(ArgumentError("$name $value is not in the registry" * (isours(name) ? " and there is no checkout at $repo" : "")))
         end
@@ -250,7 +308,7 @@ end
 """
     manifestpackages(manifest_path) -> Dict{String, Dict{String, Any}}
 
-What a resolved Manifest.toml holds for each of our seven packages: version, git-tree-sha1, and for a local checkout the
+What a resolved Manifest.toml holds for each of our packages: version, git-tree-sha1, and for a local checkout the
 repository and revision it was added from.
 """
 function manifestpackages(manifest_path::AbstractString)
@@ -264,7 +322,7 @@ function manifestpackages(manifest_path::AbstractString)
     return found
 end
 
-# The record of our seven packages for column.toml: version, SHA or registry tree hash, where each came from, and whether
+# The record of our packages for column.toml: version, SHA or registry tree hash, where each came from, and whether
 # a local commit is on origin
 function packagerecord(manifest_path::AbstractString, choices::Vector{PackageChoice})
     entries = manifestpackages(manifest_path)
@@ -274,7 +332,7 @@ function packagerecord(manifest_path::AbstractString, choices::Vector{PackageCho
         r = Dict{String, Any}("version" => get(entry, "version", ""))
         if c !== nothing && choices[c].source !== :registry
             ch = choices[c]
-            r["source"] = ch.source === :localtag ? "local tag" : "local revision"
+            r["source"] = ch.source === :localtag ? "local tag" : ch.source === :untagged ? "local main, untagged" : "local revision"
             r["sha"] = ch.sha
             r["given"] = string(ch.given)
             r["on_origin"] = isonorigin(ch.path, ch.sha)

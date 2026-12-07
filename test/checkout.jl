@@ -1,13 +1,14 @@
 using SOO_Regression, Test, TOML
 const S = SOO_Regression
 
-# A throwaway git repository with one commit on `main` and a tag
-function throwawayrepo()
+# A throwaway git repository with one commit on `main` and a tag; with `version`, main's Project.toml has that version
+function throwawayrepo(; version=nothing)
     dir = mktempdir()
     git(args...) = run(pipeline(`git -C $dir -c user.name=test -c user.email=test@example.com $args`; stdout=devnull, stderr=devnull))
     git("init", "-q", "-b", "main")
     write(joinpath(dir, "file.txt"), "one\n")
-    git("add", "file.txt")
+    version === nothing || write(joinpath(dir, "Project.toml"), "name = \"X\"\nversion = \"$version\"\n")
+    git("add", ".")
     git("commit", "-q", "-m", "first")
     git("tag", "v0.1.0")
     write(joinpath(dir, "file.txt"), "two\n")
@@ -52,6 +53,49 @@ end
         end
         @test_throws ArgumentError S.choosepackages(S.parsepackages(("FastNorm" => v"9.9.9",)), devdir)
         @test_throws ArgumentError S.choosepackages(S.parsepackages(("NoSuchPackageAnywhere" => v"1.0.0",)), devdir)
+    end
+
+    @testset "the NLLSsolver flavour" begin
+        @test S.flavour(S.parsepackages(())) === :current
+        @test S.flavour(S.parsepackages(("NLLSModel" => v"0.1.0", "SecondOrderOptimization" => v"0.2.0"))) === :current
+        @test S.flavour(S.parsepackages(("NLLSsolver" => v"5.3.4",))) === :nllssolver
+        @test S.flavour(S.parsepackages(("NLLSsolver" => "v5.3.4", "StaticArrays" => v"1.9.0"))) === :nllssolver
+        # NLLSsolver 6.0 and above is the wrapper: rejected, naming the packages it wraps
+        err = try S.parsepackages(("NLLSsolver" => v"6.0.0",)); nothing catch e e end
+        @test err isa ArgumentError && occursin("NLLSModel", err.msg) && occursin("SecondOrderOptimization", err.msg)
+        @test_throws ArgumentError S.parsepackages(("NLLSsolver" => v"7.1.0",))
+        # NLLSsolver named with a package of the split: rejected
+        for other in ("NLLSModel", "SecondOrderOptimization", "DampedLinearSolve", "BlockLinearSystems")
+            err = try S.parsepackages(("NLLSsolver" => v"5.3.4", other => "main")); nothing catch e e end
+            @test err isa ArgumentError && occursin(other, err.msg)
+        end
+        # A String revision of NLLSsolver resolves in devdir/NLLSsolver.jl; one whose Project.toml is at 6.0 or above
+        # is rejected
+        devdir = mktempdir()
+        cp(throwawayrepo(; version="5.3.4"), joinpath(devdir, "NLLSsolver.jl"))
+        ch = only(S.choosepackages(S.parsepackages(("NLLSsolver" => "main",)), devdir))
+        @test ch.source === :localrevision && ch.uuid == "50b5cf9e-bf7a-4e29-8981-4280cbba70cb"
+        @test ch.sha == S.resolverevision(joinpath(devdir, "NLLSsolver.jl"), "main")
+        devdir6 = mktempdir()
+        cp(throwawayrepo(; version="6.0.0"), joinpath(devdir6, "NLLSsolver.jl"))
+        @test_throws ArgumentError S.choosepackages(S.parsepackages(("NLLSsolver" => "main",)), devdir6)
+        # The flavour's direct dependencies: NLLSsolver in place of the split packages, every non-standard one with a
+        # compat entry, and NLLSsolver 5.3.4 the lowest its entry allows
+        deps = S.suitedeps(:nllssolver)
+        @test haskey(deps["deps"], "NLLSsolver") && !any(in(keys(deps["deps"])), ("NLLSModel", "SecondOrderOptimization", "OptimizationVariableInterface"))
+        lo = S.envspecs(S.PackageChoice[], deps; highver=false)
+        @test length(lo) == length(deps["deps"])
+        @test only(filter(s -> s.name == "NLLSsolver", lo)).version == v"5.3.4"
+        @test S.suitedeps(:current)["deps"] == TOML.parsefile(joinpath(S.SUITEDIR, "deps.toml"))["deps"]
+    end
+
+    @testset "a version with neither a registry entry nor a tag: the untagged main (default 7)" begin
+        devdir = mktempdir()
+        repo = throwawayrepo(; version="0.9.0")
+        cp(repo, joinpath(devdir, "FastNorm.jl"))
+        ch = only(S.choosepackages(S.parsepackages(("FastNorm" => v"0.9.0",)), devdir))
+        @test ch.source === :untagged && ch.sha == S.resolverevision(repo, "main") && ch.version == v"0.9.0"
+        @test_throws ArgumentError S.choosepackages(S.parsepackages(("FastNorm" => v"0.8.0",)), devdir) # main is not 0.8.0
     end
 
     @testset "compat lower bounds" begin

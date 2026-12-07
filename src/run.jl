@@ -135,9 +135,17 @@ Builds a checkout of the packages, runs every row of the suite on it and adds it
 
 `packages` holds pairs `name => version or revision`: a `VersionNumber` is that version (from the registry if it is
 registered there, otherwise from the tag `v<version>` of the local checkout `devdir/<name>.jl`); a `String` is a git
-revision (branch, tag or SHA) of the local checkout of one of our seven packages, resolved to a full SHA at once and
-added with `Pkg.add(path, rev)`, which leaves the checkout's working tree alone. Every package not named takes the
-highest version that resolves if `highver`, and otherwise the lowest that its compat entry in `suite/deps.toml` allows.
+revision (branch, tag or SHA) of the local checkout of one of our packages, resolved to a full SHA at once and
+added with `Pkg.add(path, rev)`, which leaves the checkout's working tree alone. A version that neither the registry nor
+a tag has is taken from the local `main` commit if its Project.toml has that version ("untagged"). Every package not
+named takes the highest version that resolves if `highver`, and otherwise the lowest that its compat entry in the
+flavour's deps file allows.
+
+Naming NLLSsolver (up to 5.x, the single package before the split: `"NLLSsolver" => v"5.3.4"`) selects the suite's
+NLLSsolver flavour, whose direct dependencies are `suite/deps-nllssolver.toml` and whose adapter is
+`suite/adapters/nllssolver.jl`; otherwise the column uses the current packages' flavour (`suite/deps.toml`,
+`suite/adapters/current.jl`). NLLSsolver at 6.0 or above (the wrapper), or named with NLLSModel,
+SecondOrderOptimization, DampedLinearSolve or BlockLinearSystems, is an `ArgumentError`, raised before any work.
 
 The column's environment is resolved, instantiated and precompiled in a temporary directory; then every 1-thread row
 runs in one process and every 8-thread row in another. The column's folder (`results/columns/<nnn>-<label>/`) receives
@@ -152,12 +160,13 @@ function addcolumn(label::AbstractString; packages=(), highver::Bool=true,
     any(c -> SOO_Regression.label(c) == label, columns) && throw(ArgumentError("a column labelled \"$label\" exists already"))
     isempty(strip(label)) && throw(ArgumentError("the label is empty"))
     specs = parsepackages(packages)
+    fl = flavour(specs)
     started = now()
     times = Dict{String, Any}()
 
     # The checkout: revisions resolved to SHAs at once, then the environment
     choices = choosepackages(specs, devdir)
-    deps = TOML.parsefile(joinpath(SUITEDIR, "deps.toml"))
+    deps = suitedeps(fl)
     env = mktempdir()
     built = buildenvironment(env, envspecs(choices, deps; highver))
     times["resolve_seconds"] = round(built.resolve_seconds; digits=1)
@@ -196,7 +205,8 @@ function addcolumn(label::AbstractString; packages=(), highver::Bool=true,
         "label" => label,
         "date" => format(started, "yyyy-mm-dd HH:MM"),
         "highver" => highver,
-        "highver_false_method" => highver ? "" : "each direct dependency not named pinned at the lowest registered version its compat entry in suite/deps.toml allows (Resolver.jl not used)",
+        "flavour" => string(fl),
+        "highver_false_method" => highver ? "" : "each direct dependency not named pinned at the lowest registered version its compat entry in suite/$(FLAVOURS[fl]) allows (Resolver.jl not used)",
         "specifications" => [Dict("name" => k, "value" => string(v), "kind" => v isa VersionNumber ? "version" : "revision") for (k, v) in specs],
         "packages" => packagerecord(joinpath(dir, "Manifest.toml"), choices),
         "julia" => string(VERSION),
