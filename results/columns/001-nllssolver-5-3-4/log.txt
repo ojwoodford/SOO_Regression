@@ -1,0 +1,853 @@
+   Resolving package versions...
+    Updating `<environment>/Project.toml`
+⌃ [50b5cf9e] + NLLSsolver v5.3.4
+  [aedffcd0] + Static v1.4.6
+  [90137ffa] + StaticArrays v1.9.26
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [9a3f8284] + Random v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+    Updating `<environment>/Manifest.toml`
+  [14f7f29c] + AMD v0.5.4
+  [79e6a3ab] + Adapt v4.8.1
+  [4fba245c] + ArrayInterface v7.31.0
+  [62783981] + BitTwiddlingConvenienceFunctions v0.1.6
+  [2a0fbf3d] + CPUSummary v0.2.7
+  [fb6a15b2] + CloseOpenIntervals v0.1.13
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [adafc99b] + CpuId v0.3.3
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.0
+  [ffbed154] + DocStringExtensions v0.10.2
+  [f6369f11] + ForwardDiff v1.5.0
+  [3e5b6fbb] + HostCPUFeatures v0.1.18
+  [1baab800] + HybridArrays v0.4.16
+  [615f187c] + IfElse v0.1.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [692b3bcd] + JLLWrappers v1.8.0
+  [40e66cde] + LDLFactorizations v0.10.2
+  [10f19ff3] + LayoutPointers v0.1.17
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [bdcacae8] + LoopVectorization v0.12.176
+  [1914dd2f] + MacroTools v0.5.17
+  [d125e4d3] + ManualMemory v0.1.8
+⌃ [50b5cf9e] + NLLSsolver v5.3.4
+  [77ba4419] + NaNMath v1.1.5
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [f517fe37] + Polyester v0.7.19
+  [1d0040c9] + PolyesterWeave v0.2.2
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [ae029012] + Requires v1.3.1
+  [94e857df] + SIMDTypes v0.1.0
+  [476501e8] + SLEEFPirates v0.6.46
+  [431bcebd] + SciMLPublic v1.3.0
+  [276daf66] + SpecialFunctions v2.9.2
+  [aedffcd0] + Static v1.4.6
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [7792a7ef] + StrideArraysCore v0.5.9
+  [8290d209] + ThreadingUtilities v0.5.7
+  [3a884ed6] + UnPack v1.0.2
+  [3d5dd08c] + VectorizationBase v0.21.74
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] + Serialization v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+        Info Packages marked with ⌃ have new versions available and may be upgradable.
+
+==== 1-thread measurement process ====
+julia 1.13.4, 1 threads, BLAS 1 threads, LBTConfig([ILP64] libopenblas64_.0.3.30.dylib)
+cal                      ok      min 693167.0 ns, 200 samples of 1 runs, 2.6 s
+S/opt                    n/a     min - ns, 0 samples of 1 runs, 0.6 s  5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+S/opt/lm                 n/a     min - ns, 0 samples of 1 runs, 0.1 s  5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+S/opt/lm_dtd             n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+S/opt/dogleg             n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+M3/opt                   ok      min 2005.859375 ns, 200 samples of 64 runs, 6.5 s
+M16/opt                  ok      min 89500.0 ns, 200 samples of 1 runs, 6.2 s
+D/opt                    ok      min 1.4299e7 ns, 200 samples of 1 runs, 4.5 s
+P/opt                    n/a     min - ns, 0 samples of 1 runs, 0.2 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+B/opt                    n/a     min - ns, 0 samples of 1 runs, 0.2 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+C/opt                    ok      min 7.297833e6 ns, 200 samples of 1 runs, 2.0 s
+M3/fill                  ok      min 195.720703125 ns, 200 samples of 512 runs, 0.3 s
+M16/fill                 ok      min 12292.0 ns, 200 samples of 1 runs, 0.2 s
+D/fill                   ok      min 426209.0 ns, 200 samples of 1 runs, 0.2 s
+P/fill                   ok      min 4.165167e6 ns, 200 samples of 1 runs, 1.5 s
+B/fill                   ok      min 4.255542e6 ns, 200 samples of 1 runs, 2.8 s
+D/opt/lm_dtd             ok      min 1.4371959e7 ns, 200 samples of 1 runs, 3.7 s
+D/opt/dogleg             ok      min 1.2503125e7 ns, 200 samples of 1 runs, 3.2 s
+D/opt/newton             ok      min 1.1418333e7 ns, 200 samples of 1 runs, 2.7 s
+DJ/opt                   n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+PJ/opt                   n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+BJ/opt                   n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+CJ/opt                   n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+DJ/fill                  n/a     min - ns, 0 samples of 1 runs, 0.1 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+PJ/fill                  n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+BJ/fill                  n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+D/opt/ldl                n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 solves this system by dense Cholesky; the row pins `:ldl`
+P/opt/ldl                ok      min 2.0055975e8 ns, 39 samples of 1 runs, 10.0 s
+P/opt/cg                 n/a     min - ns, 0 samples of 1 runs, 0.1 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cg`
+P/opt/minres             n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:minres`
+DJ/opt/cholesky          n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+DJ/opt/ldl               n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+DJ/opt/lsmr              n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+PJ/opt/lsmr              n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+B/opt/ldl                ok      min 1.77228666e8 ns, 45 samples of 1 runs, 12.6 s
+B/opt/elim_dense         n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+B/opt/elim_sparse        n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+BJ/opt/elim              n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+┌ Info: S/opt: n/a while setting up
+│   exception =
+│    5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: S/opt/lm: n/a while setting up
+│   exception =
+│    5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: S/opt/lm_dtd: n/a while setting up
+│   exception =
+│    5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: S/opt/dogleg: n/a while setting up
+│   exception =
+│    5.3.4 has no optimizer usable without a problem (an NLLSProblem); the row times the optimizer alone
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Nothing, linsolver::Symbol, iterator::Symbol, reduction::Nothing, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: P/opt: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/opt: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: PJ/opt: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/opt: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: CJ/opt: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/fill: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: PJ/fill: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/fill: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: D/opt/ldl: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by dense Cholesky; the row pins `:ldl`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: P/opt/cg: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cg`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: P/opt/minres: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:minres`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/opt/cholesky: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/opt/ldl: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/opt/lsmr: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: PJ/opt/lsmr: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt/elim_dense: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt/elim_sparse: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/opt/elim: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+B/fill/elim              n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+BJ/fill/elim             n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+C/opt/huber              ok      min 2.8179667e7 ns, 200 samples of 1 runs, 6.4 s
+C/opt/adaptive           n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no GaussianPlusUniform kernel (its adaptive kernel is ContaminatedGaussian); the row's problem optimizes one
+C/opt/autodiff           ok      min 1.0270334e7 ns, 200 samples of 1 runs, 2.7 s
+R/opt                    ok      min 5225.25 ns, 200 samples of 32 runs, 1.0 s
+RT/fill                  ok      min 1.772875e6 ns, 200 samples of 1 runs, 2.4 s
+B/fill/fixedcams         ok      min 1.359041e6 ns, 200 samples of 1 runs, 0.5 s
+L/singles                ok      min 4.825083e6 ns, 200 samples of 1 runs, 3.0 s
+M3/opt/workspace         ok      min 2016.28125 ns, 200 samples of 64 runs, 0.4 s
+O/opt                    n/a     min - ns, 0 samples of 1 runs, 0.2 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+D/opt/f32                n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 builds Float64 systems only; the row pins `Float32`
+P/opt/f32                n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 builds Float64 systems only; the row pins `Float32`
+B/opt/elim_dense/f32     n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+DJ/opt/f32               n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+┌ Info: B/fill/elim: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/fill/elim: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: C/opt/adaptive: n/a while setting up
+│   exception =
+│    5.3.4 has no GaussianPlusUniform kernel (its adaptive kernel is ContaminatedGaussian); the row's problem optimizes one
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: O/opt: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::Nothing, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: D/opt/f32: n/a while setting up
+│   exception =
+│    5.3.4 builds Float64 systems only; the row pins `Float32`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: P/opt/f32: n/a while setting up
+│   exception =
+│    5.3.4 builds Float64 systems only; the row pins `Float32`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt/elim_dense/f32: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: DJ/opt/f32: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+
+==== 8-thread measurement process ====
+julia 1.13.4, 8 threads, BLAS 8 threads, LBTConfig([ILP64] libopenblas64_.0.3.30.dylib)
+P/opt@8                  n/a     min - ns, 0 samples of 1 runs, 5.1 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+P/fill@8                 ok      min 2.164083e6 ns, 200 samples of 1 runs, 4.8 s
+PJ/opt@8                 n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+PJ/fill@8                n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+B/opt@8                  n/a     min - ns, 0 samples of 1 runs, 0.5 s  5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+B/fill@8                 ok      min 4.284583e6 ns, 200 samples of 1 runs, 3.2 s
+B/opt/elim_dense@8       n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+B/fill/elim@8            n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no reduction; the row pins `:eliminate`
+BJ/opt/elim@8            n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+BJ/fill/elim@8           n/a     min - ns, 0 samples of 1 runs, 0.0 s  5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+P/opt/ldl@8              ok      min 2.009295e8 ns, 36 samples of 1 runs, 16.6 s
+B/opt/ldl@8              ok      min 1.8348275e8 ns, 42 samples of 1 runs, 14.9 s
+┌ Info: P/opt@8: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: PJ/opt@8: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: PJ/fill@8: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt@8: n/a while setting up
+│   exception =
+│    5.3.4 solves this system by sparse LDLᵀ; the row pins `:cholesky`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:79
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/opt/elim_dense@8: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: B/fill/elim@8: n/a while setting up
+│   exception =
+│    5.3.4 has no reduction; the row pins `:eliminate`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/opt/elim@8: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Symbol, iterator::Symbol, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577
+┌ Info: BJ/fill/elim@8: n/a while setting up
+│   exception =
+│    5.3.4 has no Jacobian formulation; the row pins `:jacobian`
+│    Stacktrace:
+│     [1] setuprow(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:76
+│     [2] measure(r::@NamedTuple{id::String, parent::String, differs::Vector{Symbol}, feature::String, description::String, kind::Symbol, threads::Int64, settings::@NamedTuple{problem::Symbol, formulation::Symbol, storage::Symbol, linsolver::Nothing, iterator::Nothing, reduction::Symbol, precision::DataType, numthreads::Int64, workspace::Bool, unfixed::Symbol}})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:120
+│     [3] main(args::Vector{String})
+│       @ Main ~/.julia/dev/SOO_Regression/suite/runner.jl:171
+│     [4] top-level scope
+│       @ ~/.julia/dev/SOO_Regression/suite/runner.jl:180
+│     [5] include(mod::Module, _path::String)
+│       @ Base ./Base.jl:309
+│     [6] exec_options(opts::Base.JLOptions)
+│       @ Base ./client.jl:344
+│     [7] _start()
+└       @ Base ./client.jl:577

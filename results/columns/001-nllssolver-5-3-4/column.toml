@@ -1,0 +1,37 @@
+date = "2026-12-07 10:19"
+flavour = "nllssolver"
+highver = true
+highver_false_method = ""
+julia = "1.13.4"
+label = "NLLSsolver 5.3.4"
+other_processes = "none"
+suite_commit = "c587441fb744d3e8ec8097af2ed884f13557ea6f"
+
+[machine]
+arch = "aarch64"
+cpu = "Apple M1 Pro"
+logical_cores = 10
+memory_gib = 32.0
+os = "macOS 27.2.1"
+physical_cores = 10
+
+[packages.NLLSsolver]
+given = "5.3.4"
+source = "registry"
+tree_hash = "846ca563c664d5819307d19330aa5645c63a0740"
+version = "5.3.4"
+
+[[specifications]]
+kind = "version"
+name = "NLLSsolver"
+value = "5.3.4"
+
+[threads]
+blas = [1, 8]
+processes = [1, 8]
+
+[wall_seconds]
+precompile_seconds = 0.7
+process1_seconds = 80.6
+process8_seconds = 48.3
+resolve_seconds = 2.7
