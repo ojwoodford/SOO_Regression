@@ -27,7 +27,7 @@ end
     root = mktempdir()
     fakecolumn(root, 1, "first, with a comma", [
         resultline("cal", "ok"; min_ns="1000", median_ns="1100", n="10", alloc="0"),
-        resultline("S/opt", "ok"; min_ns="2000", median_ns="2100", n="10", alloc="0", it="7", cost="1.0e-20", conv="true"),
+        resultline("S/opt", "ok"; min_ns="2000", median_ns="2100", n="10", batch="64", alloc="0", it="7", cost="1.0e-20", conv="true"),
         resultline("D/opt", "n/a"; msg="ArgumentError: no such option"),
         resultline("P/opt", "failed"; msg="did not converge"),
         resultline("old/row", "ok"; min_ns="5", median_ns="5", n="3", alloc="0")])
@@ -63,7 +63,15 @@ end
         @test occursin(S.htmlescape(S.label(c)), html) # every column
     end
     @test occursin(">n/a</td>", html) && occursin(">failed</td>", html) && occursin("2 µs", html) # each status
-    @test occursin("ArgumentError: no such option", html) # the message, on hover
+    @test occursin("title=\"ArgumentError: no such option\">n/a</td>", html) # an n/a cell's message, on hover
+    @test occursin("10 samples of 64 runs each", html) # a batched row's batch size, on hover
+    @test occursin("current packages", html) # each column's flavour (a column without the field: current)
+    nll = fakecolumn(root, 3, "nllssolver", [resultline("cal", "ok"; min_ns="1000", median_ns="1100", n="10", alloc="0")])
+    meta = TOML.parsefile(joinpath(nll, "column.toml"))
+    meta["flavour"] = "nllssolver"
+    meta["packages"] = Dict("NLLSsolver" => Dict("version" => "5.3.4", "source" => "registry", "tree_hash" => "0123456789"))
+    open(io -> TOML.print(io, meta), joinpath(nll, "column.toml"), "w")
+    @test occursin("NLLSsolver 5.3.4 (before the split)", S.sitehtml(rl, S.readcolumns(root)))
     @test occursin("local only", html)
     @test occursin("a different machine", html)
     @test occursin("×1.50 ▲", html) && occursin("⚑", html)

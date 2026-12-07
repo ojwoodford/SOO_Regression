@@ -9,6 +9,25 @@ only against their own earlier checkouts; for comparisons with other optimizers 
 
 It was built for the author's own packages and is not registered.
 
+## The columns
+
+The table has three columns, each taken by the harness on one machine:
+
+1. **NLLSsolver 5.3.4**, the last release of the single package before it was split into NLLSModel,
+   SecondOrderOptimization and their siblings;
+2. **NLLSModel 0.1.0, SecondOrderOptimization 0.2.0**, the first releases of the split packages;
+3. **NLLSModel 0.2.0, SecondOrderOptimization 0.3.0**.
+
+The NLLSsolver 5.3.4 column runs the same problems and rows through the suite's NLLSsolver flavour
+(`suite/adapters/nllssolver.jl`). NLLSsolver 5.3.4 chooses its linear system itself: a static system for one variable
+of up to 16 dimensions, otherwise a dense block system solved by Cholesky or a sparse one solved by sparse LDLᵀ. It has
+no Jacobian formulation, no elimination, no `Float32` systems, no Krylov solvers and no optimizer usable without a
+model. A row is run there only when the system 5.3.4 builds for its problem has exactly the row's pinned formulation,
+storage, linear solver, reduction and precision; every other row is `n/a` in that column, with the reason on hover. No
+row is run with different settings. The rows `B/opt/ldl`, `B/opt/ldl@8` and `P/opt/ldl@8` were added so that the large
+problems, which 5.3.4 solves by sparse LDLᵀ, have a comparison. NLLSsolver 5.3.4's stopping defaults differ from the
+current packages', so trajectory flags against its column are expected.
+
 ## Adding a column
 
 ```julia
@@ -19,8 +38,10 @@ addcolumn("main, 2026-12-03";
 
 `packages` pairs a package name with a `VersionNumber` (that version: from the registry if registered, otherwise the tag
 `v<version>` of the local checkout in `~/.julia/dev/<Name>.jl`) or a `String` (a branch, tag or SHA of the local checkout
-of one of the seven packages, added with `Pkg.add(path, rev)`, which leaves the checkout alone). Every package not named
-takes the highest version that resolves (`highver = true`) or the lowest its compat entry in `suite/deps.toml` allows
+of one of our packages, added with `Pkg.add(path, rev)`, which leaves the checkout alone; a version that neither the
+registry nor a tag has is the local `main` if its Project.toml has that version, marked "untagged"). Naming
+`"NLLSsolver" => v"5.3.4"` (up to 5.x) runs the NLLSsolver flavour of the suite. Every package not named
+takes the highest version that resolves (`highver = true`) or the lowest its compat entry in the flavour's deps file (`suite/deps.toml` or `suite/deps-nllssolver.toml`) allows
 (`highver = false`). `addcolumn` resolves and precompiles the environment, runs the 1-thread rows in one Julia process
 and the 8-thread rows in another, stores the column under `results/columns/`, regenerates `results/timings.csv` and
 `docs/index.html`, and commits; `push = true` also pushes.
@@ -39,7 +60,9 @@ Cholesky, so the Jacobian rows also change the solver), the row's description na
 settings never change once a column holds it: a changed test is a new row.
 
 Each row runs once untimed, then is sampled for 8 s (3 to 200 samples), each sample from a fresh copy of the start;
-the table shows the minimum. Times are comparable only between columns taken on one machine; each column records its
+the table shows the minimum. A row whose run takes less than 10 µs is timed in batches: each sample times k
+consecutive runs, each from its own copy of the start, with k the smallest power of two that makes a batch at least
+100 µs, and records the time per run. Times are comparable only between columns taken on one machine; each column records its
 machine, Julia version and package versions and SHAs.
 
 ## Layout

@@ -52,10 +52,19 @@ function settingstext(s)
     return join(parts, ", ")
 end
 
+# The flavour of the suite a column ran (column.toml; a column without the field ran the current packages' flavour)
+function flavourtext(m::AbstractDict)
+    get(m, "flavour", "current") == "nllssolver" || return "current packages"
+    v = get(get(get(m, "packages", Dict()), "NLLSsolver", Dict()), "version", "")
+    return "NLLSsolver " * v * " (before the split)"
+end
+
 function columnheader(io, c::Column, i::Int, firstmachine)
     m = c.meta
     println(io, "<th class=\"col\" data-col=\"$i\"><details><summary><span class=\"label\">", htmlescape(label(c)),
-            "</span><br><span class=\"date\">", htmlescape(get(m, "date", "")), "</span></summary><dl>")
+            "</span><br><span class=\"flavour\">", htmlescape(flavourtext(m)), "</span><br><span class=\"date\">",
+            htmlescape(get(m, "date", "")), "</span></summary><dl>")
+    println(io, "<dt>Flavour</dt><dd>", htmlescape(flavourtext(m)), "</dd>")
     for (name, p) in sort!(collect(get(m, "packages", Dict())); by=first)
         id = haskey(p, "sha") ? "SHA " * first(p["sha"], 10) : "tree " * first(get(p, "tree_hash", ""), 10)
         localonly = get(p, "on_origin", true) == false ? " <strong class=\"local\">local only</strong>" : ""
@@ -93,7 +102,9 @@ function cell(io, c::Column, i::Int, id::AbstractString, ref::Union{Column, Noth
     end
     refr = ref === nothing ? nothing : get(ref.results, id, nothing)
     text, cls = ratiomark(r, refr)
-    title = "median $(formattime(parse(Float64, r["median_ns"]))), $(r["nsamples"]) samples, $(r["allocated_bytes"]) bytes allocated"
+    k = something(tryparse(Int, get(r, "batch", "")), 1)
+    title = "median $(formattime(parse(Float64, r["median_ns"]))), $(r["nsamples"]) samples" *
+            (k > 1 ? " of $k runs each (time per run)" : "") * ", $(r["allocated_bytes"]) bytes allocated"
     isempty(get(r, "iterations", "")) || (title *= ", " * trajectorytext(r))
     flag = ""
     if refr !== nothing && refr["status"] == "ok" && trajectorydiffers(r, refr)
@@ -138,6 +149,7 @@ function sitehtml(rl, columns::Vector{Column})
     .flag{color:#b26b00}
     tr.cal td{background:#fafafa;font-style:italic}
     th.col{min-width:9em}
+    th.col .flavour{font-weight:normal;font-size:.85em;color:#444}
     th.col dl{font-weight:normal;font-size:.8em;margin:.4em 0 0}
     th.col dt{font-weight:bold}
     th.col dd{margin:0 0 .2em .5em}
@@ -152,7 +164,13 @@ function sitehtml(rl, columns::Vector{Column})
     ratio to the reference column: ▲ slower, ▼ faster, coloured beyond $(round(Int, 100TIME_THRESHOLD)) %; ⚑ marks a run whose
     iteration count or final cost (beyond $(COST_THRESHOLD) relative) differs from the reference's. Hover over a cell for
     details; open a column's header for its packages and machine. Each row differs from its parent in the setting its
-    description names.</p>
+    description names. A row whose run is shorter than the clock resolves (under 10 µs) is timed in batches of runs, the
+    hover says how many, and its time is per run.</p>
+    <p class="intro">A column's header names its <strong>flavour</strong>: the current packages, or NLLSsolver 5.3.4, the
+    last release of the single package before it was split into these packages. NLLSsolver 5.3.4 chooses its own linear
+    system (a static, dense Cholesky or sparse LDLᵀ system) and has no Jacobian formulation, no elimination, no Float32
+    and no optimizer without a model, so a row whose pinned settings it cannot match exactly is <strong>n/a</strong> in
+    its column, with the reason on hover. It is never run with other settings.</p>
     <p class="intro"><strong>Times are comparable only between columns taken on one machine.</strong>
     The first column's machine: $(htmlescape(mach)). A column taken on another is marked.</p>
     <p class="controls" id="controls" hidden>Reference column: <select id="ref"><option value="prev" selected>the previous column</option>
