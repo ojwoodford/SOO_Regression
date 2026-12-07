@@ -1,0 +1,73 @@
+date = "2026-12-07 10:28"
+flavour = "current"
+highver = true
+highver_false_method = ""
+julia = "1.13.4"
+label = "NLLSModel 0.2.0, SOO 0.3.0"
+other_processes = "none"
+suite_commit = "ce8aa38894fdff96c51d419907cb5452bc349852"
+
+[machine]
+arch = "aarch64"
+cpu = "Apple M1 Pro"
+logical_cores = 10
+memory_gib = 32.0
+os = "macOS 27.2.1"
+physical_cores = 10
+
+[packages.BlockLinearSystems]
+source = "registry"
+tree_hash = "ff52bafea7f6f683d2446449a66d720e6d6fa71a"
+version = "0.3.2"
+
+[packages.DampedLinearSolve]
+source = "registry"
+tree_hash = "4c4a00b383a3197888e7e5d2274374a70087f0bc"
+version = "0.2.0"
+
+[packages.FastNorm]
+source = "registry"
+tree_hash = "9529c0eff7d5e2297a6990b1b0c63485605eaa13"
+version = "0.3.2"
+
+[packages.NLLSModel]
+given = "0.2.0"
+on_origin = true
+sha = "9221fac9812a5c94dec8e7f1d1641379bba09633"
+source = "local main, untagged"
+version = "0.2.0"
+
+[packages.OptimizationVariableInterface]
+source = "registry"
+tree_hash = "597454649ded2d9046f69344f9bc2604e93ccbd6"
+version = "0.3.0"
+
+[packages.SIRBSDispatch]
+source = "registry"
+tree_hash = "b0025054663398ce0f5c44c49d2d178c3c668006"
+version = "0.1.2"
+
+[packages.SecondOrderOptimization]
+given = "0.3.0"
+source = "registry"
+tree_hash = "e0adf6e337adc8bd450c15b51b221e37947d2d8f"
+version = "0.3.0"
+
+[[specifications]]
+kind = "version"
+name = "NLLSModel"
+value = "0.2.0"
+[[specifications]]
+kind = "version"
+name = "SecondOrderOptimization"
+value = "0.3.0"
+
+[threads]
+blas = [1, 8]
+processes = [1, 8]
+
+[wall_seconds]
+precompile_seconds = 62.7
+process1_seconds = 330.9
+process8_seconds = 96.3
+resolve_seconds = 2.6
