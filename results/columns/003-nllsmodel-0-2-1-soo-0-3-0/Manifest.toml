@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "0d3255099a072eb5acd736021e883d24386824a8"
+project_hash = "0bdd41085bdb70d8e21166a25af5e2647b922c5e"
 
 [[deps.AMD]]
 deps = ["LinearAlgebra", "SparseArrays", "SuiteSparse_jll"]
@@ -340,11 +340,11 @@ version = "1.11.0"
 
 [[deps.NLLSModel]]
 deps = ["BlockLinearSystems", "DampedLinearSolve", "DiffResults", "FastNorm", "ForwardDiff", "LinearAlgebra", "LoopVectorization", "OptimizationVariableInterface", "Polyester", "PrecompileTools", "SIRBSDispatch", "SparseArrays", "Static", "StaticArrays"]
-git-tree-sha1 = "383cfcfa1335213b1c03cd71708abd51365027dc"
-repo-rev = "9221fac9812a5c94dec8e7f1d1641379bba09633"
+git-tree-sha1 = "c2bce8046fde1db7b066a6f328cc0371450d0113"
+repo-rev = "688f0f90c809970d3ae629898c0081456f910931"
 repo-url = "<devdir>/NLLSModel.jl"
 uuid = "b7e28c5a-4e6f-4d8b-9a1c-5d3e2f1a0b9c"
-version = "0.2.0"
+version = "0.2.1"
 
     [deps.NLLSModel.extensions]
     NLPModelExt = "NLPModels"

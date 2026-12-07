@@ -1,11 +1,11 @@
-date = "2026-12-07 10:28"
+date = "2026-12-07 17:16"
 flavour = "current"
 highver = true
 highver_false_method = ""
 julia = "1.13.4"
-label = "NLLSModel 0.2.0, SOO 0.3.0"
+label = "NLLSModel 0.2.1, SOO 0.3.0"
 other_processes = "none"
-suite_commit = "ce8aa38894fdff96c51d419907cb5452bc349852"
+suite_commit = "3ed466dfc5050fc6608bdc272d990654a9534544"
 
 [machine]
 arch = "aarch64"
@@ -31,11 +31,11 @@ tree_hash = "9529c0eff7d5e2297a6990b1b0c63485605eaa13"
 version = "0.3.2"
 
 [packages.NLLSModel]
-given = "0.2.0"
+given = "typestable-setup"
 on_origin = true
-sha = "9221fac9812a5c94dec8e7f1d1641379bba09633"
-source = "local main, untagged"
-version = "0.2.0"
+sha = "688f0f90c809970d3ae629898c0081456f910931"
+source = "local revision"
+version = "0.2.1"
 
 [packages.OptimizationVariableInterface]
 source = "registry"
@@ -54,9 +54,9 @@ tree_hash = "e0adf6e337adc8bd450c15b51b221e37947d2d8f"
 version = "0.3.0"
 
 [[specifications]]
-kind = "version"
+kind = "revision"
 name = "NLLSModel"
-value = "0.2.0"
+value = "typestable-setup"
 [[specifications]]
 kind = "version"
 name = "SecondOrderOptimization"
@@ -67,7 +67,7 @@ blas = [1, 8]
 processes = [1, 8]
 
 [wall_seconds]
-precompile_seconds = 62.7
-process1_seconds = 330.9
-process8_seconds = 96.3
-resolve_seconds = 2.6
+precompile_seconds = 90.1
+process1_seconds = 458.5
+process8_seconds = 134.5
+resolve_seconds = 3.0
