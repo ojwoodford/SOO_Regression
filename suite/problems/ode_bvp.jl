@@ -13,11 +13,11 @@ struct ODEBVPInternalResidual <: AbstractResidual
     varind::SVector{3, Int}
 end
 Base.eltype(::ODEBVPInternalResidual) = Float64
-NLLSModel.ndeps(::ODEBVPInternalResidual) = static(3)
-NLLSModel.nres(::ODEBVPInternalResidual) = static(1)
-NLLSModel.varindices(r::ODEBVPInternalResidual) = r.varind
-NLLSModel.getvars(r::ODEBVPInternalResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64, vars[r.varind[3]]::Float64)
-NLLSModel.computeresidual(r::ODEBVPInternalResidual, u_prev, u_curr, u_next) =
+CostInterface.ndeps(::ODEBVPInternalResidual) = static(3)
+CostInterface.nres(::ODEBVPInternalResidual) = static(1)
+CostInterface.varindices(r::ODEBVPInternalResidual) = r.varind
+CostInterface.getvars(r::ODEBVPInternalResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64, vars[r.varind[3]]::Float64)
+CostInterface.computeresidual(r::ODEBVPInternalResidual, u_prev, u_curr, u_next) =
     (-u_prev + 2.0 * u_curr - u_next) * r.inv_h2 + r.reaction * u_curr - r.lambda * exp(u_curr)
 
 struct ODEBVPBoundaryResidual <: AbstractResidual
@@ -28,11 +28,11 @@ struct ODEBVPBoundaryResidual <: AbstractResidual
     is_left::Bool
 end
 Base.eltype(::ODEBVPBoundaryResidual) = Float64
-NLLSModel.ndeps(::ODEBVPBoundaryResidual) = static(2)
-NLLSModel.nres(::ODEBVPBoundaryResidual) = static(1)
-NLLSModel.varindices(r::ODEBVPBoundaryResidual) = r.varind
-NLLSModel.getvars(r::ODEBVPBoundaryResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64)
-function NLLSModel.computeresidual(r::ODEBVPBoundaryResidual, u1, u2)
+CostInterface.ndeps(::ODEBVPBoundaryResidual) = static(2)
+CostInterface.nres(::ODEBVPBoundaryResidual) = static(1)
+CostInterface.varindices(r::ODEBVPBoundaryResidual) = r.varind
+CostInterface.getvars(r::ODEBVPBoundaryResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64)
+function CostInterface.computeresidual(r::ODEBVPBoundaryResidual, u1, u2)
     if r.is_left
         return (2.0 * u1 - u2) * r.inv_h2 + r.reaction * u1 - r.lambda * exp(u1)
     else
@@ -45,7 +45,7 @@ end
 function build_ode_bvp(n::Int, lambda::Float64=bratu_lambda_default)
     n >= 3 || throw(ArgumentError("build_ode_bvp: n ≥ 3"))
     inv_h2, c = ODE_BVP_INV_H2, ODE_BVP_REACTION
-    model = Model(Float64, Union{ODEBVPBoundaryResidual, ODEBVPInternalResidual})
+    model = newmodel(Float64, Union{ODEBVPBoundaryResidual, ODEBVPInternalResidual})
     for _ in 1:n
         addvariable!(model, 0.0)
     end

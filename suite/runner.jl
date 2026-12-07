@@ -3,15 +3,25 @@
 #     julia --startup-file=no --project=<env> -t <n> suite/runner.jl <results.csv> <n> [<row id> ...]
 #
 # Runs, in the order of rows.jl, every row whose process is the n-thread one (or only the rows named), appending one
-# line per row to <results.csv> as soon as it is done. Uses only the user-level API that all three first checkouts
-# share; no recommender, no iterator interface, no ValueLinearization.
-using NLLSModel, SecondOrderOptimization, OptimizationVariableInterface
+# line per row to <results.csv> as soon as it is done.
+#
+# The suite has two flavours, chosen by the environment's direct dependencies (suite/deps.toml or
+# suite/deps-nllssolver.toml): the current packages, and NLLSsolver 5.3.4. The problems and the rows are written once;
+# everything that differs between the flavours goes through the flavour's adapter, suite/adapters/<flavour>.jl. The
+# current packages' adapter uses only the user-level API that their checkouts share: no recommender, no iterator
+# interface, no ValueLinearization.
+const FLAVOUR = Base.identify_package("NLLSsolver") === nothing ? :current : :nllssolver
+if FLAVOUR === :current
+    using NLLSModel, SecondOrderOptimization, OptimizationVariableInterface
+    using Krylov # loads DampedLinearSolve's Krylov extension (:cg, :minres, :lsmr)
+else
+    using NLLSsolver
+end
 using StaticArrays, Static, LinearAlgebra, Random, SparseArrays
-using Krylov # loads DampedLinearSolve's Krylov extension (:cg, :minres, :lsmr)
 
 include("timing.jl")
 include("rows.jl")
-include("fill.jl")
+include(joinpath("adapters", string(FLAVOUR) * ".jl"))
 for f in ("rosenbrock2", "multilateration", "rosenbrock_dense", "pose_chain", "bundle_adjustment", "landmarks",
           "curve_fitting", "curve_fitting_robust", "ode_bvp", "nonsquared", "runtimeblocks")
     include(joinpath("problems", f * ".jl"))
@@ -41,15 +51,17 @@ function buildproblem(id::Symbol)
     throw(ArgumentError("unknown problem $id"))
 end
 
-unfixedarg(s) = s.unfixed === :all ? nothing : s.unfixed === :points ? BALPoint{Float64} : throw(ArgumentError("unknown unfixed $(s.unfixed)"))
-modelkeywords(s) = (; formulation=s.formulation, storage=s.storage, reduction=s.reduction, precision=s.precision,
-                    numthreads=static(s.numthreads), unfixed=unfixedarg(s))
-
 # A fresh start for a sample: the model's variables set back to the start, outside the timed region
 function restart!(p)
     copyto!(p.model.variables, deepcopy(p.start))
     return p.model
 end
+
+# The row has no equivalent in this flavour (the adapter says why): the row is n/a, with the reason as its message
+struct NoEquivalent <: Exception
+    reason::String
+end
+Base.showerror(io::IO, e::NoEquivalent) = print(io, e.reason)
 
 # What a row runs: (run, prepare), `run(prepare())` being one timed run
 function setuprow(r)
@@ -59,28 +71,32 @@ function setuprow(r)
         A = similar(A0)
         return (A -> loop_cholesky!(A)), (() -> copyto!(A, A0))
     end
+    reason = noequivalent(r)
+    reason === nothing || throw(NoEquivalent(reason))
     p = buildproblem(s.problem)
+    reason = noequivalent(r, p)
+    reason === nothing || throw(NoEquivalent(reason))
     if r.kind === :fill
         lin = makefill(p.model, s)
         return (_ -> lin()), (() -> nothing)
     end
-    options = OptimizationOptions(; iterator=s.iterator, linsolver=s.linsolver)
+    options = makeoptions(s)
     if s.problem === :S
-        return (_ -> last(optimize(p.x0, p.obj, options))), (() -> nothing)
+        return optimizeralone(p, options), (() -> nothing)
     elseif r.kind === :singles
-        return (m -> optimizesingles!(m, options, BALPoint{Float64})), (() -> restart!(p))
+        return makesingles(options, BALPoint{Float64}), (() -> restart!(p))
     end
-    kw = modelkeywords(s)
     if s.workspace
         restart!(p)
-        ws = ModelWorkspace(p.model, options; kw...)
-        return (m -> optimize!(m, options; workspace=ws, kw...)), (() -> restart!(p))
+        ws = makeworkspace(p.model, options, s)
+        return makeoptimizeworkspace(options, s), (() -> (restart!(p), ws))
     end
-    return (m -> optimize!(m, options; kw...)), (() -> restart!(p))
+    return makeoptimize(options, s), (() -> restart!(p))
 end
 
-# n/a: the checkout does not have what the row needs (an error of these types while the row is set up or warmed up)
-isnotavailable(e) = e isa ArgumentError || e isa MethodError || e isa UndefVarError
+# n/a: the row has no equivalent in this flavour, or the checkout does not have what the row needs (an error of these
+# types while the row is set up or warmed up)
+isnotavailable(e) = e isa NoEquivalent || e isa ArgumentError || e isa MethodError || e isa UndefVarError
 
 errormessage(e) = replace(first(sprint(showerror, e), 600), r"\s+" => " ")
 
@@ -104,13 +120,14 @@ function measure(r)
         line[:median_ns] = median_of(times)
         line[:nsamples] = length(times)
         line[:allocated_bytes] = allocatedby(run, prepare())
-        if result isa OptimizationResult
-            line[:iterations] = result.niterations
-            line[:final_cost] = result.bestcost
-            line[:converged] = isconverged(result)
-            if !isconverged(result)
+        f = resultfields(result)
+        if f !== nothing
+            line[:iterations] = f.iterations
+            line[:final_cost] = f.final_cost
+            line[:converged] = f.converged
+            if !f.converged
                 line[:status] = "failed"
-                line[:message] = "did not converge: termination $(result.termination) after $(result.niterations) iterations"
+                line[:message] = "did not converge: termination $(f.termination) after $(f.iterations) iterations"
             end
         end
     catch e

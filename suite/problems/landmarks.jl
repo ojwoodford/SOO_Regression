@@ -52,7 +52,7 @@ end
 function build_landmarks(n::Int)
     scene = landmarks_scene(; n)
     ncams = length(scene.cameras)
-    model = Model(Union{SVector{9, Float64}, BALPoint{Float64}}, BALResidual)
+    model = newmodel(Union{SVector{9, Float64}, BALPoint{Float64}}, BALResidual)
     foreach(c -> addvariable!(model, c), scene.cameras)
     foreach(p -> addvariable!(model, p), scene.points)
     for (c, i, obs) in scene.observations

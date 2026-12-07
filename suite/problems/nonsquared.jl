@@ -2,11 +2,11 @@
 # `computecostgradhess`), following the pattern of NLLSModel `test/nonsquaredcost.jl`. Start (−1.2, 1).
 
 struct RosenbrockCost <: AbstractCost end
-NLLSModel.ndeps(::RosenbrockCost) = static(1)
-NLLSModel.varindices(::RosenbrockCost) = 1
-NLLSModel.getvars(::RosenbrockCost, vars::AbstractVector) = (vars[1]::SVector{2, Float64},)
-NLLSModel.computecost(::RosenbrockCost, x) = (1 - x[1])^2 + 100 * (x[2] - x[1]^2)^2
-function NLLSModel.computecostgradhess(varflags, ::RosenbrockCost, x::SVector{2, Float64})
+CostInterface.ndeps(::RosenbrockCost) = static(1)
+CostInterface.varindices(::RosenbrockCost) = 1
+CostInterface.getvars(::RosenbrockCost, vars::AbstractVector) = (vars[1]::SVector{2, Float64},)
+CostInterface.computecost(::RosenbrockCost, x) = (1 - x[1])^2 + 100 * (x[2] - x[1]^2)^2
+function CostInterface.computecostgradhess(varflags, ::RosenbrockCost, x::SVector{2, Float64})
     a, b = x[1], x[2]
     d = b - a^2
     g = SVector(-2 * (1 - a) - 400 * a * d, 200 * d)
@@ -16,7 +16,7 @@ end
 Base.eltype(::RosenbrockCost) = Float64
 
 function build_nonsquared()
-    model = Model(SVector{2, Float64}, RosenbrockCost)
+    model = newmodel(SVector{2, Float64}, RosenbrockCost)
     addvariable!(model, SVector(-1.2, 1.0))
     addcost!(model, RosenbrockCost())
     return (; model, start = copy(model.variables))

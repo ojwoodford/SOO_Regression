@@ -8,19 +8,19 @@
 struct BALPoint{T}
     p::SVector{3, T}
 end
-OptimizationVariableInterface.nvars(::BALPoint) = static(3)
-OptimizationVariableInterface.update(p::BALPoint, step, offset=1) = BALPoint(p.p + SVector(step[offset], step[offset+1], step[offset+2]))
-OptimizationVariableInterface.iseliminable(::Type{<:BALPoint}) = static(true)
+VariableInterface.nvars(::BALPoint) = static(3)
+VariableInterface.update(p::BALPoint, step, offset=1) = BALPoint(p.p + SVector(step[offset], step[offset+1], step[offset+2]))
+markeliminable(BALPoint) # the points can be eliminated, where the flavour has elimination (the adapter)
 
 struct BALResidual <: AbstractResidual
     obs::SVector{2, Float64}
     varind::SVector{2, Int} # (camera, point)
 end
 Base.eltype(::BALResidual) = Float64
-NLLSModel.ndeps(::BALResidual) = static(2)
-NLLSModel.nres(::BALResidual) = static(2)
-NLLSModel.varindices(r::BALResidual) = r.varind
-NLLSModel.getvars(r::BALResidual, vars::AbstractVector) = (@inbounds(vars[r.varind[1]])::SVector{9, Float64}, @inbounds(vars[r.varind[2]]))
+CostInterface.ndeps(::BALResidual) = static(2)
+CostInterface.nres(::BALResidual) = static(2)
+CostInterface.varindices(r::BALResidual) = r.varind
+CostInterface.getvars(r::BALResidual, vars::AbstractVector) = (@inbounds(vars[r.varind[1]])::SVector{9, Float64}, @inbounds(vars[r.varind[2]]))
 
 @inline function bal_project(cam::SVector{9, TC}, X::SVector{3, TX}) where {TC, TX}
     T = promote_type(TC, TX)
@@ -60,9 +60,9 @@ NLLSModel.getvars(r::BALResidual, vars::AbstractVector) = (@inbounds(vars[r.vari
     return SVector{2, T}(fs * u, fs * v)
 end
 
-@inline NLLSModel.computeresidual(res::BALResidual, cam, X::BALPoint) = bal_project(cam, X.p) - res.obs
-@inline NLLSModel.computeresidual(res::BALResidual, cam, X::SVector{3}) = bal_project(cam, X) - res.obs
-@inline NLLSModel.computeresidual(res::BALResidual, cam, X) = bal_project(cam, X) - res.obs
+@inline CostInterface.computeresidual(res::BALResidual, cam, X::BALPoint) = bal_project(cam, X.p) - res.obs
+@inline CostInterface.computeresidual(res::BALResidual, cam, X::SVector{3}) = bal_project(cam, X) - res.obs
+@inline CostInterface.computeresidual(res::BALResidual, cam, X) = bal_project(cam, X) - res.obs
 
 const BA_RING_RADIUS = 3.0
 const BA_SCENE_RADIUS = 1.5
@@ -122,7 +122,7 @@ end
 
 function build_bundle_adjustment(ncams::Int, npnts::Int)
     scene = synthetic_ba_scene(ncams, npnts)
-    model = Model(Union{SVector{9, Float64}, BALPoint{Float64}}, BALResidual)
+    model = newmodel(Union{SVector{9, Float64}, BALPoint{Float64}}, BALResidual)
     foreach(c -> addvariable!(model, c), scene.cameras)
     foreach(p -> addvariable!(model, p), scene.points)
     for (c, p, obs) in scene.observations

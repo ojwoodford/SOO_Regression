@@ -8,11 +8,11 @@ struct ExpFitResidual <: AbstractResidual
     t::Float64
     y::Float64
 end
-NLLSModel.ndeps(::ExpFitResidual) = static(1)
-NLLSModel.nres(::ExpFitResidual) = static(1)
-NLLSModel.varindices(::ExpFitResidual) = SVector(1)
-NLLSModel.getvars(::ExpFitResidual, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
-NLLSModel.computeresidual(res::ExpFitResidual, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
+CostInterface.ndeps(::ExpFitResidual) = static(1)
+CostInterface.nres(::ExpFitResidual) = static(1)
+CostInterface.varindices(::ExpFitResidual) = SVector(1)
+CostInterface.getvars(::ExpFitResidual, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+CostInterface.computeresidual(res::ExpFitResidual, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
 Base.eltype(::ExpFitResidual) = Float64
 
 # The residual and its Jacobian [e, −a·t·e, 1], e = exp(−b·t)
@@ -25,12 +25,12 @@ struct ExpFitAnalytic <: AbstractResidual
     t::Float64
     y::Float64
 end
-NLLSModel.ndeps(::ExpFitAnalytic) = static(1)
-NLLSModel.nres(::ExpFitAnalytic) = static(1)
-NLLSModel.varindices(::ExpFitAnalytic) = SVector(1)
-NLLSModel.getvars(::ExpFitAnalytic, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
-NLLSModel.computeresidual(res::ExpFitAnalytic, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
-NLLSModel.computeresjac(::StaticInt{1}, res::ExpFitAnalytic, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
+CostInterface.ndeps(::ExpFitAnalytic) = static(1)
+CostInterface.nres(::ExpFitAnalytic) = static(1)
+CostInterface.varindices(::ExpFitAnalytic) = SVector(1)
+CostInterface.getvars(::ExpFitAnalytic, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+CostInterface.computeresidual(res::ExpFitAnalytic, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
+CostInterface.computeresjac(::StaticInt{1}, res::ExpFitAnalytic, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
 Base.eltype(::ExpFitAnalytic) = Float64
 
 function generate_exp_data(n_points::Int)
@@ -43,7 +43,7 @@ end
 
 function build_curve_fitting(n_points::Int, ::Type{R}) where {R}
     t_pts, y_data = generate_exp_data(n_points)
-    model = Model(SVector{3, Float64}, R)
+    model = newmodel(SVector{3, Float64}, R)
     addvariable!(model, SVector(1.0, 1.0, 1.0))
     for i in 1:n_points
         addcost!(model, R(t_pts[i], y_data[i]))

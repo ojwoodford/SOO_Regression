@@ -6,13 +6,13 @@ struct MultilaterationResidual{D} <: AbstractResidual
     anchor::SVector{D, Float64}
     range::Float64
 end
-NLLSModel.ndeps(::MultilaterationResidual) = static(1)
-NLLSModel.nres(::MultilaterationResidual) = static(1)
-NLLSModel.varindices(::MultilaterationResidual) = SVector(1)
-NLLSModel.getvars(::MultilaterationResidual{D}, vars::AbstractVector) where {D} = (vars[1]::SVector{D, Float64},)
-NLLSModel.computeresidual(res::MultilaterationResidual, x) = SVector(norm(x - res.anchor) - res.range)
+CostInterface.ndeps(::MultilaterationResidual) = static(1)
+CostInterface.nres(::MultilaterationResidual) = static(1)
+CostInterface.varindices(::MultilaterationResidual) = SVector(1)
+CostInterface.getvars(::MultilaterationResidual{D}, vars::AbstractVector) where {D} = (vars[1]::SVector{D, Float64},)
+CostInterface.computeresidual(res::MultilaterationResidual, x) = SVector(norm(x - res.anchor) - res.range)
 Base.eltype(::MultilaterationResidual) = Float64
-function NLLSModel.computeresjac(::StaticInt{1}, res::MultilaterationResidual{D}, x::SVector{D, Float64}) where {D}
+function CostInterface.computeresjac(::StaticInt{1}, res::MultilaterationResidual{D}, x::SVector{D, Float64}) where {D}
     δ = x - res.anchor
     ρ = norm(δ)
     return SVector(ρ - res.range), SMatrix{1, D, Float64, D}(Tuple(δ / ρ))
@@ -31,7 +31,7 @@ end
 
 function build_multilateration(::Val{D}) where {D}
     data = multilateration_data(D)
-    model = Model(SVector{D, Float64}, MultilaterationResidual{D})
+    model = newmodel(SVector{D, Float64}, MultilaterationResidual{D})
     addvariable!(model, SVector{D, Float64}(data.x0))
     for i in eachindex(data.ranges)
         addcost!(model, MultilaterationResidual{D}(SVector{D, Float64}(view(data.anchors, :, i)), data.ranges[i]))

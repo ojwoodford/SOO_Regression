@@ -6,19 +6,19 @@ struct BenchChainLink <: AbstractResidual
     offset::SVector{3, Float64}
     varind::SVector{2, Int}
 end
-NLLSModel.ndeps(::BenchChainLink) = static(2)
-NLLSModel.nres(::BenchChainLink) = static(3)
-NLLSModel.varindices(r::BenchChainLink) = r.varind
-NLLSModel.getvars(r::BenchChainLink, vars::AbstractVector) = (vars[r.varind[1]]::SVector{3, Float64}, vars[r.varind[2]]::SVector{3, Float64})
-NLLSModel.computeresidual(r::BenchChainLink, a, b) = b - a - r.offset + 0.1 * (a + sin.(a))
+CostInterface.ndeps(::BenchChainLink) = static(2)
+CostInterface.nres(::BenchChainLink) = static(3)
+CostInterface.varindices(r::BenchChainLink) = r.varind
+CostInterface.getvars(r::BenchChainLink, vars::AbstractVector) = (vars[r.varind[1]]::SVector{3, Float64}, vars[r.varind[2]]::SVector{3, Float64})
+CostInterface.computeresidual(r::BenchChainLink, a, b) = b - a - r.offset + 0.1 * (a + sin.(a))
 Base.eltype(::BenchChainLink) = Float64
 
 struct BenchChainAnchor <: AbstractResidual end
-NLLSModel.ndeps(::BenchChainAnchor) = static(1)
-NLLSModel.nres(::BenchChainAnchor) = static(3)
-NLLSModel.varindices(::BenchChainAnchor) = SVector(1)
-NLLSModel.getvars(::BenchChainAnchor, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
-NLLSModel.computeresidual(::BenchChainAnchor, a) = a
+CostInterface.ndeps(::BenchChainAnchor) = static(1)
+CostInterface.nres(::BenchChainAnchor) = static(3)
+CostInterface.varindices(::BenchChainAnchor) = SVector(1)
+CostInterface.getvars(::BenchChainAnchor, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+CostInterface.computeresidual(::BenchChainAnchor, a) = a
 Base.eltype(::BenchChainAnchor) = Float64
 
 generate_chain_ground_truth(n_poses::Int) = [SVector(1.0 * i, sin(i), 0.2 * i) for i in 1:n_poses]
@@ -50,7 +50,7 @@ end
 
 function build_pose_chain(n_poses::Int)
     link_offsets, lcs = get_chain_measurements(n_poses)
-    model = Model(SVector{3, Float64}, Union{BenchChainLink, BenchChainAnchor})
+    model = newmodel(SVector{3, Float64}, Union{BenchChainLink, BenchChainAnchor})
     for v in generate_chain_start_vars(n_poses)
         addvariable!(model, v)
     end

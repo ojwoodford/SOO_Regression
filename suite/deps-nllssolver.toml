@@ -1,0 +1,20 @@
+# The direct dependencies of the suite's NLLSsolver flavour, by name and UUID: NLLSsolver (5.3.4, the single package
+# before the split) in place of NLLSModel, SecondOrderOptimization and OptimizationVariableInterface, then StaticArrays,
+# Static and the standard libraries, as in deps.toml. No Krylov: 5.3.4 has no Krylov solver. A column whose
+# `packages` name NLLSsolver gets these as its direct dependencies.
+#
+# [compat] is used only by `highver = false`, as in deps.toml. The adapter (suite/adapters/nllssolver.jl) calls
+# internal names of 5.3.4, so the entry allows 5.3.4 and later 5.x releases only.
+
+[deps]
+NLLSsolver = "50b5cf9e-bf7a-4e29-8981-4280cbba70cb"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Static = "aedffcd0-7271-4cad-89d0-dc628f76c6d3"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+
+[compat]
+NLLSsolver = "5.3.4"
+StaticArrays = "1"
+Static = "0.8.7, 1"

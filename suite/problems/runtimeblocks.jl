@@ -7,15 +7,15 @@ struct RTChainRes <: AbstractResidual
     i::Int
     j::Int
 end
-NLLSModel.ndeps(::RTChainRes) = static(2)
-NLLSModel.nres(::RTChainRes) = static(2)
-NLLSModel.varindices(r::RTChainRes) = SVector(r.i, r.j)
-NLLSModel.getvars(r::RTChainRes, vars::AbstractVector) = (vars[r.i]::Vector{Float64}, vars[r.j]::Vector{Float64})
-NLLSModel.computeresidual(r::RTChainRes, a, b) = SVector(a[1] - b[1] + 0.1 * a[2] * b[2], a[2] - b[2]) - r.meas
+CostInterface.ndeps(::RTChainRes) = static(2)
+CostInterface.nres(::RTChainRes) = static(2)
+CostInterface.varindices(r::RTChainRes) = SVector(r.i, r.j)
+CostInterface.getvars(r::RTChainRes, vars::AbstractVector) = (vars[r.i]::Vector{Float64}, vars[r.j]::Vector{Float64})
+CostInterface.computeresidual(r::RTChainRes, a, b) = SVector(a[1] - b[1] + 0.1 * a[2] * b[2], a[2] - b[2]) - r.meas
 Base.eltype(::RTChainRes) = Float64
 
 function build_runtimeblocks(n::Int)
-    model = Model(Vector{Float64}, RTChainRes)
+    model = newmodel(Vector{Float64}, RTChainRes)
     for i in 1:n
         addvariable!(model, [sin(i), cos(2i)])
     end

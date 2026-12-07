@@ -1,4 +1,5 @@
-# The suite's direct dependencies, by name and UUID: the packages the suite calls, StaticArrays, Static, and Krylov
+# The direct dependencies of the suite's current packages' flavour (the other flavour's are deps-nllssolver.toml), by name
+# and UUID: the packages the suite calls, StaticArrays, Static, and Krylov
 # (which loads DampedLinearSolve's Krylov extension, for the :cg, :minres and :lsmr rows). Every column's environment
 # has these as its direct dependencies, plus any package the column names.
 #

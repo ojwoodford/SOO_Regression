@@ -26,18 +26,18 @@ struct HuberExpFit <: AbstractResidual
     t::Float64
     y::Float64
 end
-NLLSModel.ndeps(::HuberExpFit) = static(1)
-NLLSModel.nres(::HuberExpFit) = static(1)
-NLLSModel.varindices(::HuberExpFit) = SVector(1)
-NLLSModel.getvars(::HuberExpFit, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
-NLLSModel.computeresidual(res::HuberExpFit, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
-NLLSModel.computeresjac(::StaticInt{1}, res::HuberExpFit, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
-NLLSModel.robustkernel(::HuberExpFit) = exp_huber_kernel
+CostInterface.ndeps(::HuberExpFit) = static(1)
+CostInterface.nres(::HuberExpFit) = static(1)
+CostInterface.varindices(::HuberExpFit) = SVector(1)
+CostInterface.getvars(::HuberExpFit, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+CostInterface.computeresidual(res::HuberExpFit, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
+CostInterface.computeresjac(::StaticInt{1}, res::HuberExpFit, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
+CostInterface.robustkernel(::HuberExpFit) = exp_huber_kernel
 Base.eltype(::HuberExpFit) = Float64
 
 function build_curve_fitting_huber(n_points::Int)
     t_pts, y_data, _ = generate_exp_outlier_data(n_points)
-    model = Model(SVector{3, Float64}, HuberExpFit)
+    model = newmodel(SVector{3, Float64}, HuberExpFit)
     addvariable!(model, SVector(1.0, 1.0, 1.0))
     for i in 1:n_points
         addcost!(model, HuberExpFit(t_pts[i], y_data[i]))
@@ -45,23 +45,23 @@ function build_curve_fitting_huber(n_points::Int)
     return (; model, start = copy(model.variables))
 end
 
-const AdaptiveKernel = GaussianPlusUniform{Float64, 1}
+# AdaptiveKernel, the kernel variable (GaussianPlusUniform{Float64, 1}), is defined by the adapter of a flavour that has it
 
 struct AdaptiveExpFit <: AbstractAdaptiveResidual
     t::Float64
     y::Float64
 end
-NLLSModel.ndeps(::AdaptiveExpFit) = static(2)
-NLLSModel.nres(::AdaptiveExpFit) = static(1)
-NLLSModel.varindices(::AdaptiveExpFit) = SVector(1, 2)
-NLLSModel.getvars(::AdaptiveExpFit, vars::AbstractVector) = (vars[1]::AdaptiveKernel, vars[2]::SVector{3, Float64})
-NLLSModel.computeresidual(res::AdaptiveExpFit, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
-NLLSModel.computeresjac(varflags, res::AdaptiveExpFit, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
+CostInterface.ndeps(::AdaptiveExpFit) = static(2)
+CostInterface.nres(::AdaptiveExpFit) = static(1)
+CostInterface.varindices(::AdaptiveExpFit) = SVector(1, 2)
+CostInterface.getvars(::AdaptiveExpFit, vars::AbstractVector) = (vars[1]::AdaptiveKernel, vars[2]::SVector{3, Float64})
+CostInterface.computeresidual(res::AdaptiveExpFit, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
+CostInterface.computeresjac(varflags, res::AdaptiveExpFit, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
 Base.eltype(::AdaptiveExpFit) = Float64
 
 function build_curve_fitting_adaptive(n_points::Int)
     t_pts, y_data, _ = generate_exp_outlier_data(n_points)
-    model = Model(Union{AdaptiveKernel, SVector{3, Float64}}, AdaptiveExpFit)
+    model = newmodel(Union{AdaptiveKernel, SVector{3, Float64}}, AdaptiveExpFit)
     addvariable!(model, GaussianPlusUniform(EXP_HUBER_WIDTH, 1 - EXP_OUTLIER_FRACTION, static(1); volume=2.0))
     addvariable!(model, SVector(1.0, 1.0, 1.0))
     for i in 1:n_points

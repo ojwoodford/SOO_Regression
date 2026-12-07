@@ -11,27 +11,27 @@ struct RosenDiagDense <: AbstractResidual
     varind::Int
 end
 Base.eltype(::RosenDiagDense) = Float64
-NLLSModel.ndeps(::RosenDiagDense) = static(1)
-NLLSModel.nres(::RosenDiagDense) = static(1)
-NLLSModel.varindices(res::RosenDiagDense) = res.varind
-NLLSModel.getvars(res::RosenDiagDense, vars::AbstractVector) = (vars[res.varind]::Float64,)
-NLLSModel.computeresidual(res::RosenDiagDense, x) = res.weight * (x - 1.0)
+CostInterface.ndeps(::RosenDiagDense) = static(1)
+CostInterface.nres(::RosenDiagDense) = static(1)
+CostInterface.varindices(res::RosenDiagDense) = res.varind
+CostInterface.getvars(res::RosenDiagDense, vars::AbstractVector) = (vars[res.varind]::Float64,)
+CostInterface.computeresidual(res::RosenDiagDense, x) = res.weight * (x - 1.0)
 
 struct RosenOffDiagDense <: AbstractResidual
     weight::Float64
     varind::SVector{2, Int}
 end
 Base.eltype(::RosenOffDiagDense) = Float64
-NLLSModel.ndeps(::RosenOffDiagDense) = static(2)
-NLLSModel.nres(::RosenOffDiagDense) = static(1)
-NLLSModel.varindices(res::RosenOffDiagDense) = res.varind
-NLLSModel.getvars(res::RosenOffDiagDense, vars::AbstractVector) = (vars[res.varind[1]]::Float64, vars[res.varind[2]]::Float64)
-NLLSModel.computeresidual(res::RosenOffDiagDense, x, y) = res.weight * (y - x^2)
+CostInterface.ndeps(::RosenOffDiagDense) = static(2)
+CostInterface.nres(::RosenOffDiagDense) = static(1)
+CostInterface.varindices(res::RosenOffDiagDense) = res.varind
+CostInterface.getvars(res::RosenOffDiagDense, vars::AbstractVector) = (vars[res.varind[1]]::Float64, vars[res.varind[2]]::Float64)
+CostInterface.computeresidual(res::RosenOffDiagDense, x, y) = res.weight * (y - x^2)
 
 # As SOB's `build_nlls_dense`, but with `addcost!` rather than NLLSModel's internal CostStruct (rules.md 12); the costs
 # are added in the same order
 function build_rosenbrock_dense(n::Int)
-    model = Model(Float64, Union{RosenDiagDense, RosenOffDiagDense})
+    model = newmodel(Float64, Union{RosenDiagDense, RosenOffDiagDense})
     for x in rosen_startpoint(n)
         addvariable!(model, x)
     end
