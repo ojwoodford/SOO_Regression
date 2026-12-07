@@ -113,5 +113,6 @@ function loadrows(path::AbstractString=joinpath(SUITEDIR, "rows.jl"))
     m = Module(:SuiteRows)
     Base.include(m, path)
     get(name) = Base.invokelatest(getglobal, m, name) # defined by the include, in a later world
-    return (; rows = get(:ROWS), sizes = get(:PROBLEM_SIZES), settingnames = get(:SETTING_NAMES))
+    problems = isdefined(m, :PROBLEMS) ? get(:PROBLEMS) : ()
+    return (; rows = get(:ROWS), sizes = get(:PROBLEM_SIZES), settingnames = get(:SETTING_NAMES), problems)
 end

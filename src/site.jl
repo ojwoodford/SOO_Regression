@@ -120,6 +120,33 @@ end
 The page: rows grouped by feature in the order of the row list (the calibration row first), then rows the row list no
 longer has; one column per stored column, in the order added, each cell showing its ratio to the previous column.
 """
+problemanchor(id) = "problem-" * htmlescape(string(id))
+hasproblem(rl, id) = any(p -> p.id === id, get(rl, :problems, ()))
+
+# A row's settings cell: its kind, its problem (linked to the problem's description below the table) and its settings
+function problemsettings(r, rl)
+    id = r.settings.problem
+    name = hasproblem(rl, id) ? "<a href=\"#$(problemanchor(id))\">$(htmlescape(string(id)))</a>" : htmlescape(string(id))
+    return htmlescape(string(r.kind)) * ", problem " * name * ": " * htmlescape(settingstext(r.settings))
+end
+
+# The problems the rows use, described below the table
+function problemsection(io::IO, rl)
+    problems = get(rl, :problems, ())
+    isempty(problems) && return
+    println(io, "<h2 id=\"problems\">The problems</h2>")
+    println(io, "<p class=\"intro\">Every row optimizes or linearizes one of these problems, at the size given, from the ",
+            "fixed start given. The code is in <code>suite/problems/</code> of the repository. Sizes never change once a column ",
+            "holds a row: a changed problem is a new row.</p>")
+    println(io, "<table class=\"problems\"><thead><tr><th>Problem</th><th>Name</th><th>Size</th><th>Description</th><th>Source</th></tr></thead><tbody>")
+    for p in problems
+        println(io, "<tr id=\"", problemanchor(p.id), "\"><td class=\"pid\">", htmlescape(string(p.id)), "</td><td>",
+                htmlescape(p.name), "</td><td>", htmlescape(p.size), "</td><td class=\"pdesc\">", htmlescape(p.description),
+                "</td><td class=\"psrc\">", htmlescape(p.source), "</td></tr>")
+    end
+    println(io, "</tbody></table>")
+end
+
 function sitehtml(rl, columns::Vector{Column})
     io = IOBuffer()
     rows = rl.rows
@@ -156,6 +183,12 @@ function sitehtml(rl, columns::Vector{Column})
     .local{color:#a40000}
     .warn{color:#a40000;font-weight:normal;font-size:.85em}
     .controls{margin:.5em 0}
+    h2{font-size:1.15em;margin:1.8em 0 .4em}
+    table.problems td.pid{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+    table.problems td.pdesc{max-width:50em;line-height:1.4}
+    table.problems td.psrc{font-size:.85em;color:#444;max-width:22em}
+    table.problems tr:target td{background:#fff6d6}
+    td.settings a{color:inherit}
     </style></head><body>
     <h1>SOO_Regression: speed regression table</h1>
     <p class="intro">The speed of SecondOrderOptimization.jl and its sibling packages (BlockLinearSystems, DampedLinearSolve,
@@ -163,7 +196,7 @@ function sitehtml(rl, columns::Vector{Column})
     One row per test, one column per checkout. A cell is the <strong>minimum</strong> time of the row's samples, with its
     ratio to the reference column: ▲ slower, ▼ faster, coloured beyond $(round(Int, 100TIME_THRESHOLD)) %; ⚑ marks a run whose
     iteration count or final cost (beyond $(COST_THRESHOLD) relative) differs from the reference's. Hover over a cell for
-    details; open a column's header for its packages and machine. Each row differs from its parent in the setting its
+    details; open a column's header for its packages and machine. <a href="#problems">The problems</a> are described below the table. Each row differs from its parent in the setting its
     description names. A row whose run is shorter than the clock resolves (under 10 µs) is timed in batches of runs, the
     hover says how many, and its time is per run.</p>
     <p class="intro">A column's header names its <strong>flavour</strong>: the current packages, or NLLSsolver 5.3.4, the
@@ -195,7 +228,7 @@ function sitehtml(rl, columns::Vector{Column})
         println(io, "<tr", r.kind === :cal ? " class=\"cal\"" : "", " data-id=\"", htmlescape(r.id), "\"><td class=\"id\">", htmlescape(r.id),
                 "</td><td class=\"desc\">", htmlescape(r.description), "</td><td class=\"parent\">",
                 r.parent === nothing ? "–" : htmlescape(r.parent) * "<br>differs in: " * htmlescape(join(r.differs, ", ")),
-                "</td><td class=\"settings\">", r.kind === :cal ? "–" : htmlescape(string(r.kind, ", problem ", r.settings.problem, ": ", settingstext(r.settings))), "</td>")
+                "</td><td class=\"settings\">", r.kind === :cal ? "–" : problemsettings(r, rl), "</td>")
         for (i, c) in enumerate(columns)
             cell(io, c, i, r.id, i > 1 ? columns[i - 1] : nothing)
         end
@@ -213,6 +246,7 @@ function sitehtml(rl, columns::Vector{Column})
         end
     end
     println(io, "</tbody></table>")
+    problemsection(io, rl)
     print(io, """
     <script>
     (function(){

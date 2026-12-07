@@ -42,4 +42,17 @@ const S = SOO_Regression
         p = r.settings.problem
         p === :cal || @test Symbol(first(split(string(p), '_'))) in keys(rl.sizes)
     end
+    # every problem a row uses is described for the site, once, and nothing else is
+    used = Set(r.settings.problem for r in rows if r.kind !== :cal)
+    described = [p.id for p in rl.problems]
+    @test allunique(described)
+    @test Set(described) == used
+    for p in rl.problems
+        @test !isempty(p.name) && !isempty(p.size) && !isempty(p.description) && !isempty(p.source)
+    end
+    html = S.sitehtml(rl, S.Column[])
+    @test occursin("<h2 id=\"problems\">", html)
+    @test all(p -> occursin("id=\"problem-$(p.id)\"", html), rl.problems)
+    @test occursin("href=\"#problem-B\"", html)
+    @test findfirst("id=\"table\"", html).start < findfirst("id=\"problems\"", html).start # below the table
 end
