@@ -4,4 +4,5 @@ using SOO_Regression, Test
     include("checkout.jl")
     include("rows.jl")
     include("table.jl")
+    include("equivalence.jl")
 end

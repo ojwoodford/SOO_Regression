@@ -111,6 +111,7 @@ const ROWS = [
     row("DJ/opt/ldl", "DJ/opt", [:linsolver], "Linear solvers", "as DJ/opt, LDLᵀ of the normal equations", :opt, with(DJ_OPT; linsolver=:ldl)),
     row("DJ/opt/lsmr", "DJ/opt", [:linsolver], "Linear solvers", "as DJ/opt, LSMR (Krylov.jl, its default tolerance)", :opt, with(DJ_OPT; linsolver=:lsmr)),
     row("PJ/opt/lsmr", "PJ/opt", [:linsolver], "Linear solvers", "as PJ/opt, LSMR (Krylov.jl, its default tolerance)", :opt, with(PJ_OPT; linsolver=:lsmr)),
+    row("B/opt/ldl", "B/opt", [:linsolver], "Linear solvers", "as B/opt, LDLᵀ (the solver NLLSsolver 5.3.4 chooses for B, so that B has a 5.3.4 comparison)", :opt, with(B_OPT; linsolver=:ldl)),
 
     row("B/opt/elim_dense", "B/opt", [:reduction, :storage], "Elimination", "as B/opt, points eliminated, and so a dense reduced system (the parent's storage, sparse, is of the full Hessian)", :opt, B_ELIM_DENSE),
     row("B/opt/elim_sparse", "B/opt/elim_dense", [:storage], "Elimination", "as B/opt/elim_dense, sparse reduced system", :opt, with(B_ELIM_DENSE; storage=:sparse)),
@@ -142,6 +143,8 @@ const ROWS = [
     row("B/fill/elim@8", "B/fill/elim", [:numthreads], "8 threads", "as B/fill/elim, 8 threads", :fill, at8(B_FILL_ELIM)),
     row("BJ/opt/elim@8", "BJ/opt/elim", [:numthreads], "8 threads", "as BJ/opt/elim, 8 threads", :opt, at8(BJ_ELIM)),
     row("BJ/fill/elim@8", "BJ/fill/elim", [:numthreads], "8 threads", "as BJ/fill/elim, 8 threads", :fill, at8(BJ_FILL_ELIM)),
+    row("P/opt/ldl@8", "P/opt/ldl", [:numthreads], "8 threads", "as P/opt/ldl, 8 threads", :opt, at8(with(P_OPT; linsolver=:ldl))),
+    row("B/opt/ldl@8", "B/opt/ldl", [:numthreads], "8 threads", "as B/opt/ldl, 8 threads", :opt, at8(with(B_OPT; linsolver=:ldl))),
 
     row("D/opt/f32", "D/opt", [:precision], "Single precision", "as D/opt, Float32 linear system", :opt, f32(D_OPT)),
     row("P/opt/f32", "P/opt", [:precision], "Single precision", "as P/opt, Float32 linear system", :opt, f32(P_OPT)),
