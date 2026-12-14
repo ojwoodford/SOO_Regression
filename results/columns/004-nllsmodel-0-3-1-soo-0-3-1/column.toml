@@ -3,7 +3,7 @@ flavour = "current"
 highver = true
 highver_false_method = ""
 julia = "1.13.4"
-label = "main, 2026-12-14: NLLSModel 0.3.1, SOO 0.3.1"
+label = "NLLSModel 0.3.1, SOO 0.3.1"
 other_processes = "none"
 suite_commit = "3733188beda3d64c4325626c312ae1e21937ddd8"
 
