@@ -11,12 +11,14 @@ It was built for the author's own packages and is not registered.
 
 ## The columns
 
-The table has three columns, each taken by the harness on one machine:
+The table has four columns, each taken by the harness on one machine:
 
 1. **NLLSsolver 5.3.4**, the last release of the single package before it was split into NLLSModel,
    SecondOrderOptimization and their siblings;
 2. **NLLSModel 0.1.0, SecondOrderOptimization 0.2.0**, the first releases of the split packages;
-3. **NLLSModel 0.2.0, SecondOrderOptimization 0.3.0**.
+3. **NLLSModel 0.2.2, SecondOrderOptimization 0.3.0**;
+4. **main, 2026-12-14**: the `main` heads of all seven packages on that day (NLLSModel 0.3.1,
+   SecondOrderOptimization 0.3.1, DampedLinearSolve 0.2.1, BlockLinearSystems 0.3.9).
 
 The NLLSsolver 5.3.4 column runs the same problems and rows through the suite's NLLSsolver flavour
 (`suite/adapters/nllssolver.jl`). NLLSsolver 5.3.4 chooses its linear system itself: a static system for one variable
