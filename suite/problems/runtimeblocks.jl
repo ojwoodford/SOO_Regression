@@ -10,7 +10,11 @@ end
 CostInterface.ndeps(::RTChainRes) = static(2)
 CostInterface.nres(::RTChainRes) = static(2)
 CostInterface.varindices(r::RTChainRes) = SVector(r.i, r.j)
-CostInterface.getvars(r::RTChainRes, vars::AbstractVector) = (vars[r.i]::Vector{Float64}, vars[r.j]::Vector{Float64})
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:RTChainRes}) = Tuple{Vector{Float64}, Vector{Float64}}
+else
+    CostInterface.getvars(r::RTChainRes, vars::AbstractVector) = (vars[r.i]::Vector{Float64}, vars[r.j]::Vector{Float64})
+end
 CostInterface.computeresidual(r::RTChainRes, a, b) = SVector(a[1] - b[1] + 0.1 * a[2] * b[2], a[2] - b[2]) - r.meas
 Base.eltype(::RTChainRes) = Float64
 

@@ -16,7 +16,11 @@ Base.eltype(::ODEBVPInternalResidual) = Float64
 CostInterface.ndeps(::ODEBVPInternalResidual) = static(3)
 CostInterface.nres(::ODEBVPInternalResidual) = static(1)
 CostInterface.varindices(r::ODEBVPInternalResidual) = r.varind
-CostInterface.getvars(r::ODEBVPInternalResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64, vars[r.varind[3]]::Float64)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:ODEBVPInternalResidual}) = Tuple{Float64, Float64, Float64}
+else
+    CostInterface.getvars(r::ODEBVPInternalResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64, vars[r.varind[3]]::Float64)
+end
 CostInterface.computeresidual(r::ODEBVPInternalResidual, u_prev, u_curr, u_next) =
     (-u_prev + 2.0 * u_curr - u_next) * r.inv_h2 + r.reaction * u_curr - r.lambda * exp(u_curr)
 
@@ -31,7 +35,11 @@ Base.eltype(::ODEBVPBoundaryResidual) = Float64
 CostInterface.ndeps(::ODEBVPBoundaryResidual) = static(2)
 CostInterface.nres(::ODEBVPBoundaryResidual) = static(1)
 CostInterface.varindices(r::ODEBVPBoundaryResidual) = r.varind
-CostInterface.getvars(r::ODEBVPBoundaryResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:ODEBVPBoundaryResidual}) = Tuple{Float64, Float64}
+else
+    CostInterface.getvars(r::ODEBVPBoundaryResidual, vars::AbstractVector) = (vars[r.varind[1]]::Float64, vars[r.varind[2]]::Float64)
+end
 function CostInterface.computeresidual(r::ODEBVPBoundaryResidual, u1, u2)
     if r.is_left
         return (2.0 * u1 - u2) * r.inv_h2 + r.reaction * u1 - r.lambda * exp(u1)

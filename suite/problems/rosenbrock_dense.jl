@@ -14,7 +14,11 @@ Base.eltype(::RosenDiagDense) = Float64
 CostInterface.ndeps(::RosenDiagDense) = static(1)
 CostInterface.nres(::RosenDiagDense) = static(1)
 CostInterface.varindices(res::RosenDiagDense) = res.varind
-CostInterface.getvars(res::RosenDiagDense, vars::AbstractVector) = (vars[res.varind]::Float64,)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:RosenDiagDense}) = Tuple{Float64}
+else
+    CostInterface.getvars(res::RosenDiagDense, vars::AbstractVector) = (vars[res.varind]::Float64,)
+end
 CostInterface.computeresidual(res::RosenDiagDense, x) = res.weight * (x - 1.0)
 
 struct RosenOffDiagDense <: AbstractResidual
@@ -25,7 +29,11 @@ Base.eltype(::RosenOffDiagDense) = Float64
 CostInterface.ndeps(::RosenOffDiagDense) = static(2)
 CostInterface.nres(::RosenOffDiagDense) = static(1)
 CostInterface.varindices(res::RosenOffDiagDense) = res.varind
-CostInterface.getvars(res::RosenOffDiagDense, vars::AbstractVector) = (vars[res.varind[1]]::Float64, vars[res.varind[2]]::Float64)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:RosenOffDiagDense}) = Tuple{Float64, Float64}
+else
+    CostInterface.getvars(res::RosenOffDiagDense, vars::AbstractVector) = (vars[res.varind[1]]::Float64, vars[res.varind[2]]::Float64)
+end
 CostInterface.computeresidual(res::RosenOffDiagDense, x, y) = res.weight * (y - x^2)
 
 # As SOB's `build_nlls_dense`, but with `addcost!` rather than NLLSModel's internal CostStruct (rules.md 12); the costs

@@ -4,10 +4,14 @@
 #
 # The packages are loaded by the runner, before this file is included.
 
-# Where the cost interface (ndeps, nres, varindices, getvars, computeresidual, computeresjac, computecostgradhess,
+# Where the cost interface (ndeps, nres, varindices, vartypes or getvars, computeresidual, computeresjac, computecostgradhess,
 # robustkernel) and the variable interface (nvars, update) come from
 const CostInterface = NLLSModel
 const VariableInterface = OptimizationVariableInterface
+
+# How a cost declares the types of its variables: `vartypes` (NLLSModel 0.3 and later), or `getvars` (earlier checkouts
+# and NLLSsolver). The problems define whichever the checkout has.
+const HASVARTYPES = isdefined(CostInterface, :vartypes)
 
 # The kernel variable of the adaptive curve fit (C/opt/adaptive)
 const AdaptiveKernel = GaussianPlusUniform{Float64, 1}

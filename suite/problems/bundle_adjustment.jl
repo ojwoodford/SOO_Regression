@@ -20,7 +20,11 @@ Base.eltype(::BALResidual) = Float64
 CostInterface.ndeps(::BALResidual) = static(2)
 CostInterface.nres(::BALResidual) = static(2)
 CostInterface.varindices(r::BALResidual) = r.varind
-CostInterface.getvars(r::BALResidual, vars::AbstractVector) = (@inbounds(vars[r.varind[1]])::SVector{9, Float64}, @inbounds(vars[r.varind[2]]))
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:BALResidual}) = Tuple{SVector{9, Float64}, BALPoint{Float64}}
+else
+    CostInterface.getvars(r::BALResidual, vars::AbstractVector) = (@inbounds(vars[r.varind[1]])::SVector{9, Float64}, @inbounds(vars[r.varind[2]]))
+end
 
 @inline function bal_project(cam::SVector{9, TC}, X::SVector{3, TX}) where {TC, TX}
     T = promote_type(TC, TX)

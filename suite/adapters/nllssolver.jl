@@ -14,6 +14,10 @@
 const CostInterface = NLLSsolver
 const VariableInterface = NLLSsolver
 
+# How a cost declares the types of its variables: `vartypes` (NLLSModel 0.3 and later), or `getvars` (earlier checkouts
+# and NLLSsolver). The problems define whichever the checkout has.
+const HASVARTYPES = isdefined(CostInterface, :vartypes)
+
 # The adaptive residual's supertype: internal in 5.3.4 (not exported). It is needed only to declare the adaptive curve
 # fit's residual type; that problem's kernel (GaussianPlusUniform) does not exist in 5.3.4, so its row is n/a here and
 # the problem is never built. `AdaptiveKernel` is therefore not defined in this flavour.

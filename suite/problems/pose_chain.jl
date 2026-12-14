@@ -9,7 +9,11 @@ end
 CostInterface.ndeps(::BenchChainLink) = static(2)
 CostInterface.nres(::BenchChainLink) = static(3)
 CostInterface.varindices(r::BenchChainLink) = r.varind
-CostInterface.getvars(r::BenchChainLink, vars::AbstractVector) = (vars[r.varind[1]]::SVector{3, Float64}, vars[r.varind[2]]::SVector{3, Float64})
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:BenchChainLink}) = Tuple{SVector{3, Float64}, SVector{3, Float64}}
+else
+    CostInterface.getvars(r::BenchChainLink, vars::AbstractVector) = (vars[r.varind[1]]::SVector{3, Float64}, vars[r.varind[2]]::SVector{3, Float64})
+end
 CostInterface.computeresidual(r::BenchChainLink, a, b) = b - a - r.offset + 0.1 * (a + sin.(a))
 Base.eltype(::BenchChainLink) = Float64
 
@@ -17,7 +21,11 @@ struct BenchChainAnchor <: AbstractResidual end
 CostInterface.ndeps(::BenchChainAnchor) = static(1)
 CostInterface.nres(::BenchChainAnchor) = static(3)
 CostInterface.varindices(::BenchChainAnchor) = SVector(1)
-CostInterface.getvars(::BenchChainAnchor, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:BenchChainAnchor}) = Tuple{SVector{3, Float64}}
+else
+    CostInterface.getvars(::BenchChainAnchor, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+end
 CostInterface.computeresidual(::BenchChainAnchor, a) = a
 Base.eltype(::BenchChainAnchor) = Float64
 

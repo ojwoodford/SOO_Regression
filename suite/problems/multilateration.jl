@@ -9,7 +9,11 @@ end
 CostInterface.ndeps(::MultilaterationResidual) = static(1)
 CostInterface.nres(::MultilaterationResidual) = static(1)
 CostInterface.varindices(::MultilaterationResidual) = SVector(1)
-CostInterface.getvars(::MultilaterationResidual{D}, vars::AbstractVector) where {D} = (vars[1]::SVector{D, Float64},)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:MultilaterationResidual{D}}) where {D} = Tuple{SVector{D, Float64}}
+else
+    CostInterface.getvars(::MultilaterationResidual{D}, vars::AbstractVector) where {D} = (vars[1]::SVector{D, Float64},)
+end
 CostInterface.computeresidual(res::MultilaterationResidual, x) = SVector(norm(x - res.anchor) - res.range)
 Base.eltype(::MultilaterationResidual) = Float64
 function CostInterface.computeresjac(::StaticInt{1}, res::MultilaterationResidual{D}, x::SVector{D, Float64}) where {D}

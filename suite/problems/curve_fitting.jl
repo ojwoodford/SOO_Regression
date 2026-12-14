@@ -11,7 +11,11 @@ end
 CostInterface.ndeps(::ExpFitResidual) = static(1)
 CostInterface.nres(::ExpFitResidual) = static(1)
 CostInterface.varindices(::ExpFitResidual) = SVector(1)
-CostInterface.getvars(::ExpFitResidual, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:ExpFitResidual}) = Tuple{SVector{3, Float64}}
+else
+    CostInterface.getvars(::ExpFitResidual, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+end
 CostInterface.computeresidual(res::ExpFitResidual, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
 Base.eltype(::ExpFitResidual) = Float64
 
@@ -28,7 +32,11 @@ end
 CostInterface.ndeps(::ExpFitAnalytic) = static(1)
 CostInterface.nres(::ExpFitAnalytic) = static(1)
 CostInterface.varindices(::ExpFitAnalytic) = SVector(1)
-CostInterface.getvars(::ExpFitAnalytic, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:ExpFitAnalytic}) = Tuple{SVector{3, Float64}}
+else
+    CostInterface.getvars(::ExpFitAnalytic, vars::AbstractVector) = (vars[1]::SVector{3, Float64},)
+end
 CostInterface.computeresidual(res::ExpFitAnalytic, p) = SVector(p[1] * exp(-p[2] * res.t) + p[3] - res.y)
 CostInterface.computeresjac(::StaticInt{1}, res::ExpFitAnalytic, p::SVector{3, Float64}) = expfit_resjac(res.t, res.y, p)
 Base.eltype(::ExpFitAnalytic) = Float64

@@ -4,7 +4,11 @@
 struct RosenbrockCost <: AbstractCost end
 CostInterface.ndeps(::RosenbrockCost) = static(1)
 CostInterface.varindices(::RosenbrockCost) = 1
-CostInterface.getvars(::RosenbrockCost, vars::AbstractVector) = (vars[1]::SVector{2, Float64},)
+if HASVARTYPES
+    CostInterface.vartypes(::Type{<:RosenbrockCost}) = Tuple{SVector{2, Float64}}
+else
+    CostInterface.getvars(::RosenbrockCost, vars::AbstractVector) = (vars[1]::SVector{2, Float64},)
+end
 CostInterface.computecost(::RosenbrockCost, x) = (1 - x[1])^2 + 100 * (x[2] - x[1]^2)^2
 function CostInterface.computecostgradhess(varflags, ::RosenbrockCost, x::SVector{2, Float64})
     a, b = x[1], x[2]
