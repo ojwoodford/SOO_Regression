@@ -1,11 +1,11 @@
-date = "2026-12-14 09:41"
+date = "2026-12-14 10:07"
 flavour = "current"
 highver = true
 highver_false_method = ""
 julia = "1.13.4"
 label = "main, 2026-12-14: NLLSModel 0.3.1, SOO 0.3.1"
 other_processes = "none"
-suite_commit = "a6a70aef77af3d71b4c3a0f76629d426a88db355"
+suite_commit = "3733188beda3d64c4325626c312ae1e21937ddd8"
 
 [machine]
 arch = "aarch64"
@@ -98,7 +98,7 @@ blas = [1, 8]
 processes = [1, 8]
 
 [wall_seconds]
-precompile_seconds = 0.8
-process1_seconds = 411.9
-process8_seconds = 116.6
-resolve_seconds = 2.7
+precompile_seconds = 1.0
+process1_seconds = 411.6
+process8_seconds = 119.4
+resolve_seconds = 2.8
