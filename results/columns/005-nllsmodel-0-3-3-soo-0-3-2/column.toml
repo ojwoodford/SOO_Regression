@@ -1,0 +1,104 @@
+date = "2026-12-20 23:16"
+flavour = "current"
+highver = true
+highver_false_method = ""
+julia = "1.13.4"
+label = "NLLSModel 0.3.3, SOO 0.3.2"
+other_processes = "none"
+suite_commit = "42d6e6c7afbf6b4b66c66e508f64285bdd4cbe15"
+
+[machine]
+arch = "aarch64"
+cpu = "Apple M1 Pro"
+logical_cores = 10
+memory_gib = 32.0
+os = "macOS 27.2.1"
+physical_cores = 10
+
+[packages.BlockLinearSystems]
+given = "73360b62ff58ccc020fbd15199b3caa62a0c6b1d"
+on_origin = true
+sha = "73360b62ff58ccc020fbd15199b3caa62a0c6b1d"
+source = "local revision"
+version = "0.3.10"
+
+[packages.DampedLinearSolve]
+given = "c52b13809d1c35bbca8664e260c23130cdbca698"
+on_origin = true
+sha = "c52b13809d1c35bbca8664e260c23130cdbca698"
+source = "local revision"
+version = "0.2.2"
+
+[packages.FastNorm]
+given = "6bb528bec397c6f2b2b7bb690c78ce518c9f5c1b"
+on_origin = true
+sha = "6bb528bec397c6f2b2b7bb690c78ce518c9f5c1b"
+source = "local revision"
+version = "0.3.2"
+
+[packages.NLLSModel]
+given = "83121ef7ae9e93657e001edb8ff75a70b6ce6584"
+on_origin = true
+sha = "83121ef7ae9e93657e001edb8ff75a70b6ce6584"
+source = "local revision"
+version = "0.3.3"
+
+[packages.OptimizationVariableInterface]
+given = "f1300432fce7ec955cc0ed18bb63071d7835df60"
+on_origin = true
+sha = "f1300432fce7ec955cc0ed18bb63071d7835df60"
+source = "local revision"
+version = "0.3.0"
+
+[packages.SIRBSDispatch]
+given = "e958c03b1230b01502cc0b8ec028482ef7a732df"
+on_origin = true
+sha = "e958c03b1230b01502cc0b8ec028482ef7a732df"
+source = "local revision"
+version = "0.1.2"
+
+[packages.SecondOrderOptimization]
+given = "5abe0163aff6e58cf260645180428e4d9d3a29dd"
+on_origin = true
+sha = "5abe0163aff6e58cf260645180428e4d9d3a29dd"
+source = "local revision"
+version = "0.3.2"
+
+[[specifications]]
+kind = "revision"
+name = "BlockLinearSystems"
+value = "73360b62ff58ccc020fbd15199b3caa62a0c6b1d"
+[[specifications]]
+kind = "revision"
+name = "DampedLinearSolve"
+value = "c52b13809d1c35bbca8664e260c23130cdbca698"
+[[specifications]]
+kind = "revision"
+name = "FastNorm"
+value = "6bb528bec397c6f2b2b7bb690c78ce518c9f5c1b"
+[[specifications]]
+kind = "revision"
+name = "NLLSModel"
+value = "83121ef7ae9e93657e001edb8ff75a70b6ce6584"
+[[specifications]]
+kind = "revision"
+name = "OptimizationVariableInterface"
+value = "f1300432fce7ec955cc0ed18bb63071d7835df60"
+[[specifications]]
+kind = "revision"
+name = "SIRBSDispatch"
+value = "e958c03b1230b01502cc0b8ec028482ef7a732df"
+[[specifications]]
+kind = "revision"
+name = "SecondOrderOptimization"
+value = "5abe0163aff6e58cf260645180428e4d9d3a29dd"
+
+[threads]
+blas = [1, 8]
+processes = [1, 8]
+
+[wall_seconds]
+precompile_seconds = 37.4
+process1_seconds = 331.5
+process8_seconds = 97.9
+resolve_seconds = 3.9
