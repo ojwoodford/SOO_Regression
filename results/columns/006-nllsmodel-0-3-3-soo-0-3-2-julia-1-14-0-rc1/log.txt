@@ -1,0 +1,235 @@
+   Resolving package versions...
+    Updating `<environment>/Project.toml`
+  [a7d4e89f] + BlockLinearSystems v0.3.10 `<devdir>/BlockLinearSystems.jl#73360b6`
+  [d0bc3897] + DampedLinearSolve v0.2.2 `<devdir>/DampedLinearSolve.jl#c52b138`
+  [9ae3a7d3] + FastNorm v0.3.2 `<devdir>/FastNorm.jl#6bb528b`
+  [ba0b0d4f] + Krylov v0.10.13
+  [b7e28c5a] + NLLSModel v0.3.3 `<devdir>/NLLSModel.jl#83121ef`
+  [f1c3d78e] + OptimizationVariableInterface v0.3.0 `<devdir>/OptimizationVariableInterface.jl#f130043`
+  [c8e4d12a] + SIRBSDispatch v0.1.2 `<devdir>/SIRBSDispatch.jl#e958c03`
+  [a3f5c71e] + SecondOrderOptimization v0.3.2 `<devdir>/SecondOrderOptimization.jl#5abe016`
+  [aedffcd0] + Static v1.4.7
+  [90137ffa] + StaticArrays v1.9.26
+  [37e2e46d] + LinearAlgebra v1.14.0
+  [9a3f8284] + Random v1.11.0
+  [2f01184e] + SparseArrays v1.14.0
+    Updating `<environment>/Manifest.toml`
+  [14f7f29c] + AMD v0.5.4
+  [79e6a3ab] + Adapt v4.8.1
+  [4fba245c] + ArrayInterface v7.31.0
+  [62783981] + BitTwiddlingConvenienceFunctions v0.1.6
+  [a7d4e89f] + BlockLinearSystems v0.3.10 `<devdir>/BlockLinearSystems.jl#73360b6`
+  [2a0fbf3d] + CPUSummary v0.2.7
+  [fb6a15b2] + CloseOpenIntervals v0.1.13
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [adafc99b] + CpuId v0.3.3
+  [d0bc3897] + DampedLinearSolve v0.2.2 `<devdir>/DampedLinearSolve.jl#c52b138`
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.1
+  [ffbed154] + DocStringExtensions v0.10.2
+  [9ae3a7d3] + FastNorm v0.3.2 `<devdir>/FastNorm.jl#6bb528b`
+  [f6369f11] + ForwardDiff v1.5.1
+  [3e5b6fbb] + HostCPUFeatures v0.1.18
+  [1baab800] + HybridArrays v0.4.16
+  [615f187c] + IfElse v0.1.1
+  [92d709cd] + IrrationalConstants v0.2.7
+  [692b3bcd] + JLLWrappers v1.8.0
+  [ba0b0d4f] + Krylov v0.10.13
+  [40e66cde] + LDLFactorizations v0.10.2
+  [10f19ff3] + LayoutPointers v0.1.17
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [bdcacae8] + LoopVectorization v0.12.178
+  [1914dd2f] + MacroTools v0.5.17
+  [d125e4d3] + ManualMemory v0.1.8
+  [b7e28c5a] + NLLSModel v0.3.3 `<devdir>/NLLSModel.jl#83121ef`
+  [77ba4419] + NaNMath v1.2.0
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [f1c3d78e] + OptimizationVariableInterface v0.3.0 `<devdir>/OptimizationVariableInterface.jl#f130043`
+  [f517fe37] + Polyester v0.7.19
+  [1d0040c9] + PolyesterWeave v0.2.2
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [ae029012] + Requires v1.3.1
+  [94e857df] + SIMDTypes v0.1.0
+  [c8e4d12a] + SIRBSDispatch v0.1.2 `<devdir>/SIRBSDispatch.jl#e958c03`
+  [476501e8] + SLEEFPirates v0.6.46
+  [431bcebd] + SciMLPublic v1.3.1
+  [a3f5c71e] + SecondOrderOptimization v0.3.2 `<devdir>/SecondOrderOptimization.jl#5abe016`
+  [276daf66] + SpecialFunctions v2.9.2
+  [aedffcd0] + Static v1.4.7
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [7792a7ef] + StrideArraysCore v0.5.9
+  [8290d209] + ThreadingUtilities v0.5.8
+  [3a884ed6] + UnPack v1.0.2
+  [3d5dd08c] + VectorizationBase v0.21.74
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.13.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.14.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.13.0
+  [9e88b42a] + Serialization v1.11.0
+  [2f01184e] + SparseArrays v1.14.0
+  [f489334b] + StyledStrings v1.13.0
+  [fa267f1f] + TOML v1.0.3
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.8+0
+  [4536629a] + OpenBLAS_jll v0.3.34+1
+  [05823500] + OpenLibm_jll v0.8.8+0
+  [bea87d4a] + SuiteSparse_jll v7.14.0+1
+  [8e850b90] + libblastrampoline_jll v5.16.0+0
+Precompiling project...
+   0.1 s  ✓ UnPack
+   0.1 s  ✓ ManualMemory
+   0.1 s  ✓ StaticArraysCore
+   0.1 s  ✓ Adapt
+   0.1 s  ✓ Compat
+   0.1 s  ✓ IfElse
+   0.1 s  ✓ SIMDTypes
+   0.3 s  ✓ AMD
+   0.2 s  ✓ ArrayInterface
+   0.1 s  ✓ Compat → CompatLinearAlgebraExt
+   0.1 s  ✓ Adapt → AdaptSparseArraysExt
+   0.1 s  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   0.2 s  ✓ LDLFactorizations
+   0.4 s  ✓ Preferences
+   0.5 s  ✓ DocStringExtensions
+   0.5 s  ✓ Requires
+   0.1 s  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+   0.4 s  ✓ OffsetArrays
+   0.4 s  ✓ ThreadingUtilities
+   0.1 s  ✓ NaNMath
+   0.1 s  ✓ DiffResults
+   0.6 s  ✓ IrrationalConstants
+   0.2 s  ✓ OffsetArrays → OffsetArraysAdaptExt
+   0.3 s  ✓ JLLWrappers
+   0.3 s  ✓ PrecompileTools
+   0.9 s  ✓ MacroTools
+   0.4 s  ✓ LogExpFunctions
+   0.2 s  ✓ CommonWorldInvalidations
+   0.2 s  ✓ OpenSpecFun_jll
+   0.2 s  ✓ SciMLPublic
+   0.2 s  ✓ CpuId
+   0.3 s  ✓ CommonSubexpressions
+   0.6 s  ✓ Static
+   0.2 s  ✓ BitTwiddlingConvenienceFunctions
+   0.2 s  ✓ SIRBSDispatch
+   1.7 s  ✓ Krylov
+   0.3 s  ✓ CPUSummary
+   1.1 s  ✓ SpecialFunctions
+   0.3 s  ✓ HostCPUFeatures
+   0.6 s  ✓ StaticArrayInterface
+   0.2 s  ✓ DiffRules
+   0.5 s  ✓ PolyesterWeave
+   0.2 s  ✓ CloseOpenIntervals
+   0.2 s  ✓ StaticArrayInterface → StaticArrayInterfaceOffsetArraysExt
+   0.3 s  ✓ LayoutPointers
+   0.2 s  ✓ StrideArraysCore
+   2.1 s  ✓ StaticArrays
+   0.3 s  ✓ Polyester
+   0.3 s  ✓ Adapt → AdaptStaticArraysExt
+   0.3 s  ✓ StaticArrayInterface → StaticArrayInterfaceStaticArraysExt
+   0.3 s  ✓ OptimizationVariableInterface
+   0.1 s  ✓ OptimizationVariableInterface → OVILinearAlgebraExt
+   0.5 s  ✓ DampedLinearSolve
+   0.6 s  ✓ HybridArrays
+   1.3 s  ✓ ForwardDiff
+   0.4 s  ✓ DampedLinearSolve → KrylovExt
+   0.2 s  ✓ ArrayInterface → ArrayInterfaceForwardDiffExt
+   0.3 s  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+   2.5 s  ✓ VectorizationBase
+   0.4 s  ✓ SLEEFPirates
+   5.3 s  ✓ LoopVectorization
+   0.3 s  ✓ LoopVectorization → SpecialFunctionsExt
+   1.2 s  ✓ FastNorm
+   0.4 s  ✓ FastNorm → FastNormForwardDiffExt
+   0.6 s  ✓ SecondOrderOptimization
+  13.5 s  ✓ BlockLinearSystems
+   0.4 s  ✓ BlockLinearSystems → KrylovExt
+  15.5 s  ✓ NLLSModel
+   5.8 s  ✓ NLLSModel → SecondOrderOptimizationExt
+  69 dependencies successfully precompiled in 38 seconds. 16 already precompiled.
+
+==== 1-thread measurement process ====
+julia 1.14.0-rc1, 1 threads, BLAS 1 threads, LBTConfig([ILP64] libopenblas64_.dylib)
+cal                      ok      min 693000.0 ns, 200 samples of 1 runs, 1.6 s
+S/opt                    ok      min 536.1328125 ns, 200 samples of 256 runs, 0.4 s
+S/opt/lm                 ok      min 2481.765625 ns, 200 samples of 64 runs, 0.3 s
+S/opt/lm_dtd             ok      min 2494.140625 ns, 200 samples of 64 runs, 0.2 s
+S/opt/dogleg             ok      min 1746.09375 ns, 200 samples of 64 runs, 0.3 s
+M3/opt                   ok      min 1111.65625 ns, 200 samples of 128 runs, 0.8 s
+M16/opt                  ok      min 46083.0 ns, 200 samples of 1 runs, 0.7 s
+D/opt                    ok      min 1.355225e7 ns, 200 samples of 1 runs, 3.8 s
+P/opt                    ok      min 1.35156166e8 ns, 51 samples of 1 runs, 10.2 s
+B/opt                    ok      min 9.9277042e7 ns, 74 samples of 1 runs, 10.3 s
+C/opt                    ok      min 2.933416e6 ns, 200 samples of 1 runs, 1.1 s
+M3/fill                  ok      min 94.15625 ns, 200 samples of 1024 runs, 0.3 s
+M16/fill                 ok      min 5395.8125 ns, 200 samples of 32 runs, 0.2 s
+D/fill                   ok      min 346208.0 ns, 200 samples of 1 runs, 0.3 s
+P/fill                   ok      min 3.555209e6 ns, 200 samples of 1 runs, 1.0 s
+B/fill                   ok      min 2.334666e6 ns, 200 samples of 1 runs, 0.7 s
+D/opt/lm_dtd             ok      min 1.3540917e7 ns, 200 samples of 1 runs, 3.3 s
+D/opt/dogleg             ok      min 1.1877416e7 ns, 200 samples of 1 runs, 2.9 s
+D/opt/newton             ok      min 1.0739917e7 ns, 200 samples of 1 runs, 2.5 s
+DJ/opt                   ok      min 1.490199375e9 ns, 6 samples of 1 runs, 21.4 s
+PJ/opt                   ok      min 3.23475584e8 ns, 23 samples of 1 runs, 12.4 s
+BJ/opt                   ok      min 1.447332875e9 ns, 6 samples of 1 runs, 20.6 s
+CJ/opt                   ok      min 1.38105e7 ns, 200 samples of 1 runs, 4.4 s
+DJ/fill                  ok      min 1.026625e6 ns, 200 samples of 1 runs, 0.5 s
+PJ/fill                  ok      min 2.678209e6 ns, 200 samples of 1 runs, 0.7 s
+BJ/fill                  ok      min 982333.0 ns, 200 samples of 1 runs, 0.4 s
+D/opt/ldl                ok      min 1.6494625e7 ns, 200 samples of 1 runs, 3.9 s
+P/opt/ldl                ok      min 8.4550167e7 ns, 84 samples of 1 runs, 9.2 s
+P/opt/cg                 ok      min 4.32542959e8 ns, 18 samples of 1 runs, 12.2 s
+P/opt/minres             ok      min 5.01380125e8 ns, 16 samples of 1 runs, 13.0 s
+DJ/opt/cholesky          ok      min 4.75244792e8 ns, 17 samples of 1 runs, 12.2 s
+DJ/opt/ldl               ok      min 4.78009875e8 ns, 17 samples of 1 runs, 11.8 s
+DJ/opt/lsmr              ok      min 5.68400459e8 ns, 15 samples of 1 runs, 13.3 s
+PJ/opt/lsmr              ok      min 7.85132958e8 ns, 11 samples of 1 runs, 15.1 s
+B/opt/ldl                ok      min 1.6889475e8 ns, 46 samples of 1 runs, 9.7 s
+B/opt/elim_dense         ok      min 5.0655083e7 ns, 153 samples of 1 runs, 9.2 s
+B/opt/elim_sparse        ok      min 6.6936834e7 ns, 109 samples of 1 runs, 9.4 s
+BJ/opt/elim              ok      min 1.770098125e9 ns, 5 samples of 1 runs, 22.3 s
+B/fill/elim              ok      min 1.37125e6 ns, 200 samples of 1 runs, 0.7 s
+BJ/fill/elim             ok      min 1.660416e6 ns, 200 samples of 1 runs, 0.7 s
+C/opt/huber              ok      min 1.2695333e7 ns, 200 samples of 1 runs, 3.2 s
+C/opt/adaptive           ok      min 9.2716916e7 ns, 85 samples of 1 runs, 9.8 s
+C/opt/autodiff           ok      min 3.111167e6 ns, 200 samples of 1 runs, 1.2 s
+R/opt                    ok      min 3009.765625 ns, 200 samples of 64 runs, 0.7 s
+RT/fill                  ok      min 2.795708e6 ns, 200 samples of 1 runs, 1.4 s
+B/fill/fixedcams         ok      min 573042.0 ns, 200 samples of 1 runs, 0.3 s
+L/singles                ok      min 2.6365e6 ns, 200 samples of 1 runs, 1.5 s
+M3/opt/workspace         ok      min 1078.78125 ns, 200 samples of 128 runs, 0.7 s
+O/opt                    ok      min 4.246958e6 ns, 200 samples of 1 runs, 2.1 s
+D/opt/f32                ok      min 1.2983542e7 ns, 200 samples of 1 runs, 3.5 s
+P/opt/f32                ok      min 1.3350725e8 ns, 51 samples of 1 runs, 10.4 s
+B/opt/elim_dense/f32     ok      min 4.7850958e7 ns, 163 samples of 1 runs, 16.5 s
+DJ/opt/f32               ok      min 1.033149e9 ns, 8 samples of 1 runs, 16.5 s
+
+==== 8-thread measurement process ====
+julia 1.14.0-rc1, 8 threads, BLAS 8 threads, LBTConfig([ILP64] libopenblas64_.dylib)
+P/opt@8                  ok      min 1.34825917e8 ns, 53 samples of 1 runs, 12.3 s
+P/fill@8                 ok      min 2.024625e6 ns, 200 samples of 1 runs, 1.1 s
+PJ/opt@8                 ok      min 3.1115575e8 ns, 25 samples of 1 runs, 12.0 s
+PJ/fill@8                ok      min 389500.0 ns, 200 samples of 1 runs, 0.3 s
+B/opt@8                  ok      min 1.06382584e8 ns, 57 samples of 1 runs, 10.9 s
+B/fill@8                 ok      min 920666.0 ns, 200 samples of 1 runs, 0.5 s
+B/opt/elim_dense@8       ok      min 1.5917925e8 ns, 41 samples of 1 runs, 10.8 s
+B/fill/elim@8            ok      min 654875.0 ns, 200 samples of 1 runs, 0.6 s
+BJ/opt/elim@8            ok      min 1.404272208e9 ns, 6 samples of 1 runs, 22.0 s
+BJ/fill/elim@8           ok      min 590833.0 ns, 200 samples of 1 runs, 0.4 s
+P/opt/ldl@8              ok      min 8.2292959e7 ns, 86 samples of 1 runs, 9.2 s
+B/opt/ldl@8              ok      min 1.69539916e8 ns, 43 samples of 1 runs, 9.7 s
