@@ -1,0 +1,97 @@
+date = "2026-12-26 07:49"
+flavour = "current"
+highver = true
+highver_false_method = ""
+julia = "1.13.4"
+label = "NLLSModel 0.3.6, SOO 0.4.0"
+other_processes = "none"
+suite_commit = "bd44225bac017870d7ed42fb873eee1425e1bf64"
+
+[machine]
+arch = "aarch64"
+cpu = "Apple M1 Pro"
+logical_cores = 10
+memory_gib = 32.0
+os = "macOS 27.2.1"
+physical_cores = 10
+
+[packages.BlockLinearSystems]
+given = "0.4.1"
+source = "registry"
+tree_hash = "1ebf047fed200a068a0741692e5c63f9f3e6a9d3"
+version = "0.4.1"
+
+[packages.DampedLinearSolve]
+given = "0.3.1"
+source = "registry"
+tree_hash = "b40c5ae9d6e793998edc1ec6e0923fd1afc93d0a"
+version = "0.3.1"
+
+[packages.FastNorm]
+given = "0.3.3"
+source = "registry"
+tree_hash = "49d3e383c0712618a719ed9b087bef344a0b2084"
+version = "0.3.3"
+
+[packages.NLLSModel]
+given = "0.3.6"
+source = "registry"
+tree_hash = "51fd2648ed09dd0357d62753dbccde42a4daee73"
+version = "0.3.6"
+
+[packages.OptimizationVariableInterface]
+given = "0.3.0"
+source = "registry"
+tree_hash = "597454649ded2d9046f69344f9bc2604e93ccbd6"
+version = "0.3.0"
+
+[packages.SIRBSDispatch]
+given = "0.1.2"
+source = "registry"
+tree_hash = "b0025054663398ce0f5c44c49d2d178c3c668006"
+version = "0.1.2"
+
+[packages.SecondOrderOptimization]
+given = "0.4.0"
+source = "registry"
+tree_hash = "2f86245f28aceca0256f5f4c24b1766310569913"
+version = "0.4.0"
+
+[[specifications]]
+kind = "version"
+name = "NLLSModel"
+value = "0.3.6"
+[[specifications]]
+kind = "version"
+name = "SecondOrderOptimization"
+value = "0.4.0"
+[[specifications]]
+kind = "version"
+name = "BlockLinearSystems"
+value = "0.4.1"
+[[specifications]]
+kind = "version"
+name = "DampedLinearSolve"
+value = "0.3.1"
+[[specifications]]
+kind = "version"
+name = "FastNorm"
+value = "0.3.3"
+[[specifications]]
+kind = "version"
+name = "OptimizationVariableInterface"
+value = "0.3.0"
+[[specifications]]
+kind = "version"
+name = "SIRBSDispatch"
+value = "0.1.2"
+
+[threads]
+blas = [1, 8]
+processes = [1, 8]
+
+[wall_seconds]
+precompile_seconds = 1.0
+process1_seconds = 336.4
+process8_seconds = 103.4
+resolve_seconds = 2.7
